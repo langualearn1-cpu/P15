@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 2: Sea Animals - Challenge Time! (صفحة 15)</title>
+    <!-- تحميل مكتبة Tailwind CSS للتصميم العصري المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خطوط عربية وإنجليزية واضحة ومناسبة للأطفال -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f0f9ff;
+            background-image:
+                radial-gradient(at 12% 12%, rgba(125, 211, 252, 0.55) 0px, transparent 50%),
+                radial-gradient(at 88% 15%, rgba(251, 207, 232, 0.45) 0px, transparent 50%),
+                radial-gradient(at 82% 85%, rgba(254, 240, 138, 0.45) 0px, transparent 50%),
+                radial-gradient(at 18% 85%, rgba(167, 243, 208, 0.5) 0px, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230284c7' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+        .en-text {
+            font-family: 'Fredoka', 'Inter', sans-serif;
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.85); opacity: 0.85; }
+            50% { transform: scale(1.18); opacity: 0.25; }
+            100% { transform: scale(0.85); opacity: 0.85; }
+        }
+        .speaking-ring {
+            animation: pulse-ring 1.5s infinite ease-in-out;
+        }
+        @keyframes float-gentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .animate-float {
+            animation: float-gentle 4s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: float-gentle 4.5s ease-in-out 1.2s infinite;
+        }
+        .audio-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        .audio-btn:hover {
+            transform: scale(1.05);
+        }
+        .audio-btn:active {
+            transform: scale(0.95);
+        }
+        .clickable-phrase {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .clickable-phrase:hover {
+            transform: scale(1.012);
+        }
+        .shake {
+            animation: shake 0.45s ease-in-out;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+        /* تظليل البطاقة أو السطر النشط أثناء قراءة المعلمة */
+        .active-reading-box {
+            background-color: #fef9c3 !important;
+            border-color: #f59e0b !important;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.38), 0 12px 22px -4px rgba(245, 158, 11, 0.25) !important;
+            transform: scale(1.015);
+            transition: all 0.25s ease;
+            position: relative;
+            z-index: 10;
+        }
+        .active-reading-text {
+            background: linear-gradient(120deg, #fde047 0%, #fef08a 100%);
+            padding: 2px 8px;
+            border-radius: 8px;
+            color: #78350f !important;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+            transition: all 0.25s ease;
+        }
+        .selected-sentence-card {
+            background-color: #eff6ff !important;
+            border-color: #2563eb !important;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.28) !important;
+        }
+        .challenge-dashed-frame {
+            border: 3px dashed #3b82f6;
+            box-shadow: 0 16px 36px -12px rgba(59, 130, 246, 0.18);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 pb-20">
+
+    <!-- شريط علوي ثابت يوضح عنوان الدرس وأدوات التحكم بالصوت -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-sky-100">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- عنوان الدرس -->
+            <div class="flex items-center gap-3">
+                <button type="button" onclick="speakText('Unit 2. Challenge Time! Reading Race. Can you read fast and match sentences and animals?')" class="audio-btn bg-gradient-to-r from-blue-600 via-sky-600 to-indigo-600 text-white px-5 py-1.5 rounded-full font-bold text-base sm:text-xl shadow-md flex items-center gap-2" title="اضغط لسماع العنوان">
+                    <span class="en-text">Unit 2: Challenge Time!</span>
+                    <i class="fa-solid fa-flag-checkered text-yellow-200 text-base"></i>
+                </button>
+                <span class="hidden md:inline-block text-sm font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-full">
+                    الصفحة 15 • سباق القراءة والتوصيل
+                </span>
+            </div>
+
+            <!-- مؤشر المعلمة الصوتية (نفس نظام الصوت التعليمي الهادئ) -->
+            <div id="teacher-status-box" class="flex flex-wrap items-center gap-2.5 bg-teal-50 border border-teal-200 px-3.5 py-1.5 rounded-full shadow-inner">
+                <div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-teal-600 text-white shrink-0">
+                    <span id="teacher-pulse" class="hidden absolute inset-0 rounded-full bg-teal-400 speaking-ring"></span>
+                    <i class="fa-solid fa-chalkboard-user relative z-10 text-sm"></i>
+                </div>
+                <div class="text-xs sm:text-sm">
+                    <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-teal-700">
+                        <span>الصوت:</span>
+                        <select id="teacher-voice-select" onchange="changeTeacherVoice(this.value)" class="bg-white/90 border border-teal-300 rounded-lg px-2 py-0.5 text-[11px] font-bold text-teal-900 focus:outline-none cursor-pointer">
+                            <option value="calm-female" selected>معلمة هادئة (صوت تعليمي 0.76x)</option>
+                            <option value="calm-male">معلم هادئ (صوت تعليمي 0.76x)</option>
+                        </select>
+                        <button type="button" onclick="toggleSpeechSpeed()" id="speed-toggle-btn" class="bg-white/90 hover:bg-teal-100 border border-teal-300 rounded-lg px-2 py-0.5 text-[11px] font-bold text-teal-900 transition cursor-pointer" title="تبديل سرعة النطق للتدريب">
+                            <i class="fa-solid fa-gauge-high text-teal-600"></i> <span id="speed-label">هادئ (0.76x)</span>
+                        </button>
+                    </div>
+                </div>
+                <button type="button" onclick="stopAudio()" id="stop-audio-btn" class="hidden mr-1 bg-rose-100 hover:bg-rose-200 text-rose-700 px-2.5 py-1 rounded-full text-xs font-bold transition">
+                    <i class="fa-solid fa-stop"></i> إيقاف
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- مؤشر القراءة الحي -->
+    <div id="liveReadingToast" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 backdrop-blur-md text-white px-5 py-2.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 transition-all duration-300 opacity-0 pointer-events-none translate-y-8 max-w-[94vw]">
+        <div class="w-3 h-3 rounded-full bg-emerald-400 animate-ping flex-shrink-0"></div>
+        <div class="truncate" dir="ltr">
+            <span id="toastRateLabel" class="text-[11px] text-slate-400 block font-sans">Calm Educational Voice (0.76x):</span>
+            <span id="toastWord" class="en-text font-black text-amber-300 text-base sm:text-lg tracking-wide">...</span>
+        </div>
+    </div>
+
+    <!-- صندوق الإشعارات اللطيف للأطفال -->
+    <div id="toast-message" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 z-50 hidden bg-slate-800 text-white px-6 py-3 rounded-2xl shadow-xl font-bold text-sm flex items-center gap-2 transition-all">
+        <i class="fa-solid fa-sparkles text-yellow-400"></i>
+        <span id="toast-text">أحسنت!</span>
+    </div>
+
+    <!-- المحتوى الرئيسي للدرس -->
+    <main class="max-w-5xl mx-auto px-4 pt-6 space-y-10">
+
+        <!-- ========================================== -->
+        <!-- القسم الأول (تمرين 3): Challenge Time! Reading Race -->
+        <!-- ========================================== -->
+        <section class="bg-white rounded-3xl challenge-dashed-frame overflow-hidden">
+            <!-- رأس القسم -->
+            <div dir="ltr" class="bg-gradient-to-r from-blue-600 via-sky-600 to-cyan-500 p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-white">
+                <div class="flex items-center gap-3 clickable-phrase" onclick="speakText('Challenge Time! 3. Reading Race. Can you read fast and match sentences and animals?')">
+                    <span class="bg-white text-blue-700 w-9 h-9 rounded-full flex items-center justify-center font-black text-lg shadow shrink-0">3</span>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="bg-yellow-300 text-blue-950 text-xs font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-sm">Challenge Time!</span>
+                            <h2 class="en-text text-xl sm:text-2xl font-extrabold tracking-wide">Reading Race</h2>
+                        </div>
+                        <p class="en-text text-xs sm:text-sm text-sky-100 font-semibold mt-0.5">
+                            Can you read fast and match sentences and animals? <span class="bg-white/20 px-2 py-0.5 rounded-full text-[11px]">CD1 20</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 ml-auto" dir="rtl">
+                    <span class="bg-white/20 border border-white/35 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold">
+                        المطابقة: <span id="match-progress" class="en-text text-yellow-200 text-base">0 / 5</span>
+                    </span>
+                    <button type="button" onclick="playAllReadingSentences()" class="audio-btn bg-white/25 hover:bg-white/35 text-white border border-white/40 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 backdrop-blur-sm shadow">
+                        <i class="fa-solid fa-headphones"></i>
+                        <span>استمع للجمل (A - E)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شريط تعليمات اللعب السريع + المؤقت التفاعلي -->
+            <div class="bg-gradient-to-r from-amber-50 via-sky-50 to-indigo-50 border-b border-sky-100 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700">
+                    <span class="w-8 h-8 rounded-full bg-amber-400 text-slate-900 flex items-center justify-center shrink-0 shadow-sm">
+                        <i class="fa-solid fa-hand-pointer"></i>
+                    </span>
+                    <span>طريقة التوصيل: اختر جملة من <span class="en-text text-blue-700 font-extrabold">(A - E)</span> ثم اضغط على صورة الحيوان المطابق لوضع الحرف في المربع الأصفر!</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div dir="ltr" class="bg-white border border-sky-200 px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold text-sky-800 flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-stopwatch text-rose-500"></i>
+                        <span id="race-timer" class="en-text">00:00</span>
+                    </div>
+                    <button type="button" onclick="resetReadingRace()" class="audio-btn bg-slate-200 hover:bg-slate-300 text-slate-800 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>إعادة السباق</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- الجمل الخمس (A - E) -->
+            <div dir="ltr" class="p-5 sm:p-6 bg-gradient-to-b from-slate-50/70 to-white space-y-3">
+                <!-- A -->
+                <div id="race-sentence-A" data-speak="A. It is as white as snow and as strong as a lion." onclick="selectRaceSentence('A')" class="sentence-box clickable-phrase bg-white hover:bg-sky-50/70 rounded-2xl border-2 border-slate-200 hover:border-blue-400 p-3.5 sm:px-5 shadow-sm flex items-center justify-between gap-3 transition-all">
+                    <div class="flex items-center gap-3 sm:gap-4 flex-1">
+                        <span id="badge-sentence-A" class="w-9 h-9 rounded-xl bg-blue-600 text-white font-black text-lg flex items-center justify-center shrink-0 shadow en-text">A</span>
+                        <div class="text-left">
+                            <p class="sentence-text en-text text-base sm:text-xl font-extrabold text-slate-900 leading-snug">
+                                It is as <span class="text-sky-600">white</span> as snow and as <span class="text-amber-600">strong</span> as a lion.
+                            </p>
+                            <p dir="rtl" class="text-xs sm:text-sm font-bold text-slate-500 mt-0.5 text-right">إنه أبيض مثل الثلج وقوي مثل الأسد.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="event.stopPropagation(); speakText('It is as white as snow and as strong as a lion.', null, false, 'race-sentence-A')" class="audio-btn w-9 h-9 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shadow-sm" title="استمع للجملة A">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- B -->
+                <div id="race-sentence-B" data-speak="B. It is as scary as a tiger and as quiet as a fish." onclick="selectRaceSentence('B')" class="sentence-box clickable-phrase bg-white hover:bg-sky-50/70 rounded-2xl border-2 border-slate-200 hover:border-blue-400 p-3.5 sm:px-5 shadow-sm flex items-center justify-between gap-3 transition-all">
+                    <div class="flex items-center gap-3 sm:gap-4 flex-1">
+                        <span id="badge-sentence-B" class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-black text-lg flex items-center justify-center shrink-0 shadow en-text">B</span>
+                        <div class="text-left">
+                            <p class="sentence-text en-text text-base sm:text-xl font-extrabold text-slate-900 leading-snug">
+                                It is as <span class="text-rose-600">scary</span> as a tiger and as <span class="text-teal-600">quiet</span> as a fish.
+                            </p>
+                            <p dir="rtl" class="text-xs sm:text-sm font-bold text-slate-500 mt-0.5 text-right">إنه مخيف مثل النمر وهادئ مثل السمكة.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="event.stopPropagation(); speakText('It is as scary as a tiger and as quiet as a fish.', null, false, 'race-sentence-B')" class="audio-btn w-9 h-9 rounded-full bg-emerald-100 hover:bg-emerald-200 text-emerald-700 flex items-center justify-center shadow-sm" title="استمع للجملة B">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- C -->
+                <div id="race-sentence-C" data-speak="C. It's beautiful and as fast as the wind." onclick="selectRaceSentence('C')" class="sentence-box clickable-phrase bg-white hover:bg-sky-50/70 rounded-2xl border-2 border-slate-200 hover:border-blue-400 p-3.5 sm:px-5 shadow-sm flex items-center justify-between gap-3 transition-all">
+                    <div class="flex items-center gap-3 sm:gap-4 flex-1">
+                        <span id="badge-sentence-C" class="w-9 h-9 rounded-xl bg-amber-600 text-white font-black text-lg flex items-center justify-center shrink-0 shadow en-text">C</span>
+                        <div class="text-left">
+                            <p class="sentence-text en-text text-base sm:text-xl font-extrabold text-slate-900 leading-snug">
+                                It's <span class="text-amber-600">beautiful</span> and as <span class="text-sky-600">fast</span> as the wind.
+                            </p>
+                            <p dir="rtl" class="text-xs sm:text-sm font-bold text-slate-500 mt-0.5 text-right">إنه جميل وسريع مثل الريح.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="event.stopPropagation(); speakText('It\'s beautiful and as fast as the wind.', null, false, 'race-sentence-C')" class="audio-btn w-9 h-9 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-700 flex items-center justify-center shadow-sm" title="استمع للجملة C">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- D -->
+                <div id="race-sentence-D" data-speak="D. It is very quiet and as slow as a snail." onclick="selectRaceSentence('D')" class="sentence-box clickable-phrase bg-white hover:bg-sky-50/70 rounded-2xl border-2 border-slate-200 hover:border-blue-400 p-3.5 sm:px-5 shadow-sm flex items-center justify-between gap-3 transition-all">
+                    <div class="flex items-center gap-3 sm:gap-4 flex-1">
+                        <span id="badge-sentence-D" class="w-9 h-9 rounded-xl bg-purple-600 text-white font-black text-lg flex items-center justify-center shrink-0 shadow en-text">D</span>
+                        <div class="text-left">
+                            <p class="sentence-text en-text text-base sm:text-xl font-extrabold text-slate-900 leading-snug">
+                                It is very <span class="text-purple-600">quiet</span> and as <span class="text-orange-600">slow</span> as a snail.
+                            </p>
+                            <p dir="rtl" class="text-xs sm:text-sm font-bold text-slate-500 mt-0.5 text-right">إنه هادئ جداً وبطيء مثل الحلزون.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="event.stopPropagation(); speakText('It is very quiet and as slow as a snail.', null, false, 'race-sentence-D')" class="audio-btn w-9 h-9 rounded-full bg-purple-100 hover:bg-purple-200 text-purple-700 flex items-center justify-center shadow-sm" title="استمع للجملة D">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- E -->
+                <div id="race-sentence-E" data-speak="E. It is smaller than a cat and as gray as an elephant." onclick="selectRaceSentence('E')" class="sentence-box clickable-phrase bg-white hover:bg-sky-50/70 rounded-2xl border-2 border-slate-200 hover:border-blue-400 p-3.5 sm:px-5 shadow-sm flex items-center justify-between gap-3 transition-all">
+                    <div class="flex items-center gap-3 sm:gap-4 flex-1">
+                        <span id="badge-sentence-E" class="w-9 h-9 rounded-xl bg-rose-600 text-white font-black text-lg flex items-center justify-center shrink-0 shadow en-text">E</span>
+                        <div class="text-left">
+                            <p class="sentence-text en-text text-base sm:text-xl font-extrabold text-slate-900 leading-snug">
+                                It is <span class="text-rose-600">smaller</span> than a cat and as <span class="text-slate-600">gray</span> as an elephant.
+                            </p>
+                            <p dir="rtl" class="text-xs sm:text-sm font-bold text-slate-500 mt-0.5 text-right">إنه أصغر من القط ورمادي اللون مثل الفيل.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="event.stopPropagation(); speakText('It is smaller than a cat and as gray as an elephant.', null, false, 'race-sentence-E')" class="audio-btn w-9 h-9 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 flex items-center justify-center shadow-sm" title="استمع للجملة E">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شبكة صور الحيوانات الخمسة بنفس ترتيب الكتاب تماماً (عمودان في اليسار + عمود طويل للحصان في اليمين) -->
+            <div dir="ltr" class="px-5 pb-6 sm:px-7 sm:pb-8 bg-gradient-to-b from-white to-sky-50/60">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+
+                    <!-- العمود الأيسر (السلحفاة في الأعلى + الفأر في الأسفل) -->
+                    <div class="flex flex-col gap-4">
+                        <!-- 1. Turtle (D) -->
+                        <div id="race-animal-turtle" onclick="handleAnimalMatchClick('turtle', 'D', this)" class="sentence-box clickable-phrase relative bg-white rounded-3xl border-3 border-sky-300 hover:border-amber-400 p-3 shadow-md hover:shadow-xl transition-all flex flex-col justify-between h-44 group">
+                            <button type="button" onclick="event.stopPropagation(); speakText('turtle', null, false, 'race-animal-turtle')" class="audio-btn absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-white/95 hover:bg-sky-50 text-sky-600 shadow border border-sky-200 flex items-center justify-center" title="استمع لكلمة turtle">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </button>
+                            <!-- مربع الحرف الأصفر في الزاوية السفلية اليسرى كما في الكتاب -->
+                            <div id="slot-turtle" class="absolute bottom-2.5 left-2.5 z-10 w-10 h-10 rounded-xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center font-black text-xl text-slate-800 shadow-sm en-text">
+                                ?
+                            </div>
+                            <div class="w-full h-32 flex items-center justify-center overflow-hidden">
+                                <!-- SVG: Turtle (سلحفاة خضراء وذهبية عالية الدقة مطابقة للصورة) -->
+                                <svg viewBox="0 0 260 220" preserveAspectRatio="xMidYMid meet" class="w-full h-full animate-float group-hover:scale-105 transition-transform">
+                                    <defs>
+                                        <linearGradient id="greenTurtleShell15" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#86efac"/>
+                                            <stop offset="40%" stop-color="#22c55e"/>
+                                            <stop offset="80%" stop-color="#15803d"/>
+                                            <stop offset="100%" stop-color="#14532d"/>
+                                        </linearGradient>
+                                        <linearGradient id="turtlePlastronGold15" x1="0" y1="0" x2="1" y2="0">
+                                            <stop offset="0%" stop-color="#b45309"/>
+                                            <stop offset="50%" stop-color="#f59e0b"/>
+                                            <stop offset="100%" stop-color="#fde047"/>
+                                        </linearGradient>
+                                        <linearGradient id="turtleNeckGrad15" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#4ade80"/>
+                                            <stop offset="55%" stop-color="#eab308"/>
+                                            <stop offset="100%" stop-color="#ca8a04"/>
+                                        </linearGradient>
+                                    </defs>
+
+                                    <!-- الظل الأخضر الفاتح تحت السلحفاة -->
+                                    <path d="M24,162 C44,148 164,146 226,158 C242,162 246,174 224,180 C184,190 96,204 72,202 C58,200 66,184 54,180 C34,176 12,170 24,162 Z" fill="#bef264" opacity="0.65"/>
+                                    <path d="M36,164 C66,154 158,152 214,162 C226,165 224,173 206,177 C168,185 98,196 78,195 C70,194 74,182 62,178 C46,174 26,168 36,164 Z" fill="#84cc16" opacity="0.45"/>
+
+                                    <!-- الرجل الخلفية اليسرى -->
+                                    <path d="M30,118 C18,132 10,148 12,162 C18,168 34,166 44,158 C50,148 54,134 56,122 Z" fill="#16a34a" stroke="#14532d" stroke-width="2.2" stroke-linejoin="round"/>
+                                    <!-- حراشف الرجل الخلفية -->
+                                    <circle cx="28" cy="136" r="4" fill="#86efac" stroke="#14532d" stroke-width="1"/>
+                                    <circle cx="38" cy="134" r="4" fill="#4ade80" stroke="#14532d" stroke-width="1"/>
+                                    <circle cx="22" cy="146" r="4" fill="#86efac" stroke="#14532d" stroke-width="1"/>
+                                    <circle cx="32" cy="146" r="4.2" fill="#4ade80" stroke="#14532d" stroke-width="1"/>
+                                    <circle cx="42" cy="144" r="3.8" fill="#22c55e" stroke="#14532d" stroke-width="1"/>
+                                    <!-- مخالب الرجل الخلفية -->
+                                    <path d="M13,160 L8,168 L17,164 Z" fill="#fde047" stroke="#713f12" stroke-width="1.2"/>
+                                    <path d="M21,163 L18,172 L26,165 Z" fill="#fde047" stroke="#713f12" stroke-width="1.2"/>
+                                    <path d="M31,163 L30,172 L36,164 Z" fill="#fde047" stroke="#713f12" stroke-width="1.2"/>
+
+                                    <!-- الدرع السفلي الذهبي البرتقالي (Plastron) -->
+                                    <path d="M44,122 C74,142 126,144 166,126 L154,104 L52,106 Z" fill="url(#turtlePlastronGold15)" stroke="#78350f" stroke-width="2.2" stroke-linejoin="round"/>
+                                    <path d="M114,116 C132,110 154,106 174,112 C178,120 168,132 148,134 C132,134 118,126 114,116 Z" fill="#fbbf24" stroke="#78350f" stroke-width="2"/>
+                                    <path d="M156,110 C172,106 186,108 192,116 C192,124 180,132 166,132" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+
+                                    <!-- الصدفة العلوية الخضراء المضلعة -->
+                                    <path d="M16,112 C22,52 66,22 114,24 C154,26 184,54 192,96 C152,118 68,124 16,112 Z" fill="url(#greenTurtleShell15)" stroke="#14532d" stroke-width="2.8" stroke-linejoin="round"/>
+
+                                    <!-- الصف العلوي من صفائح الصدفة مع النقوش -->
+                                    <polygon points="108,28 84,42 90,68 124,66 130,40" fill="#22c55e" stroke="#dcfce7" stroke-width="2"/>
+                                    <circle cx="107" cy="48" r="6" fill="none" stroke="#fef08a" stroke-width="1.6" stroke-dasharray="4 3"/>
+                                    <polygon points="78,43 52,58 60,82 86,70" fill="#4ade80" stroke="#dcfce7" stroke-width="2"/>
+                                    <path d="M64,62 Q72,56 76,66 Q68,72 64,62" fill="none" stroke="#fef9c3" stroke-width="1.5"/>
+                                    <polygon points="134,42 158,54 152,78 128,68" fill="#16a34a" stroke="#dcfce7" stroke-width="2"/>
+                                    <path d="M138,56 L148,62 M144,52 L140,66" stroke="#fef9c3" stroke-width="1.5" stroke-linecap="round"/>
+
+                                    <!-- الصف الأوسط من صفائح الصدفة -->
+                                    <polygon points="88,72 58,86 64,112 96,106 94,74" fill="#22c55e" stroke="#dcfce7" stroke-width="2"/>
+                                    <rect x="70" y="86" width="14" height="14" rx="3" fill="#84cc16" stroke="#fef9c3" stroke-width="1.4"/>
+                                    <circle cx="77" cy="93" r="3" fill="none" stroke="#fef9c3" stroke-width="1.4"/>
+
+                                    <polygon points="98,72 126,70 132,102 100,106" fill="#16a34a" stroke="#dcfce7" stroke-width="2"/>
+                                    <path d="M108,84 Q116,78 122,88 Q114,96 108,84" fill="none" stroke="#fef9c3" stroke-width="1.6"/>
+
+                                    <polygon points="130,70 156,80 162,102 136,102" fill="#15803d" stroke="#dcfce7" stroke-width="2"/>
+                                    <path d="M140,84 L152,92 M148,80 L142,94" stroke="#dcfce7" stroke-width="1.5" stroke-linecap="round"/>
+
+                                    <!-- الصف السفلي (حافة الصدفة) -->
+                                    <polygon points="22,110 42,86 56,90 52,114" fill="#16a34a" stroke="#dcfce7" stroke-width="1.8"/>
+                                    <polygon points="55,114 60,92 80,108 78,116" fill="#15803d" stroke="#dcfce7" stroke-width="1.8"/>
+                                    <polygon points="81,116 82,108 106,107 106,115" fill="#16a34a" stroke="#dcfce7" stroke-width="1.8"/>
+                                    <polygon points="109,115 109,107 134,104 134,112" fill="#15803d" stroke="#dcfce7" stroke-width="1.8"/>
+                                    <polygon points="137,112 137,104 162,102 162,109" fill="#16a34a" stroke="#dcfce7" stroke-width="1.8"/>
+                                    <polygon points="164,108 164,98 186,92 188,100" fill="#15803d" stroke="#dcfce7" stroke-width="1.8"/>
+
+                                    <!-- الرجل الأمامية البعيدة (اليمنى) -->
+                                    <path d="M188,110 C206,114 222,128 224,154 C216,162 198,162 188,154 C186,140 184,126 182,116 Z" fill="#15803d" stroke="#14532d" stroke-width="2.2" stroke-linejoin="round"/>
+                                    <circle cx="198" cy="126" r="4.5" fill="#4ade80" stroke="#14532d" stroke-width="1"/>
+                                    <circle cx="209" cy="128" r="4.5" fill="#86efac" stroke="#14532d" stroke-width="1"/>
+                                    <circle cx="196" cy="138" r="4.8" fill="#22c55e" stroke="#14532d" stroke-width="1"/>
+                                    <circle cx="208" cy="140" r="4.8" fill="#4ade80" stroke="#14532d" stroke-width="1"/>
+                                    <circle cx="217" cy="142" r="4" fill="#22c55e" stroke="#14532d" stroke-width="1"/>
+                                    <!-- مخالب الرجل الأمامية البعيدة -->
+                                    <path d="M192,155 L189,164 L197,158 Z" fill="#fde047" stroke="#713f12" stroke-width="1.2"/>
+                                    <path d="M202,158 L201,167 L208,159 Z" fill="#fde047" stroke="#713f12" stroke-width="1.2"/>
+                                    <path d="M213,157 L214,166 L219,157 Z" fill="#fde047" stroke="#713f12" stroke-width="1.2"/>
+
+                                    <!-- الرجل الأمامية القريبة الكبيرة -->
+                                    <path d="M98,122 C84,136 68,162 68,186 C76,194 98,194 110,184 C118,166 124,144 126,126 Z" fill="#16a34a" stroke="#14532d" stroke-width="2.4" stroke-linejoin="round"/>
+                                    <!-- حراشف الرجل الأمامية القريبة -->
+                                    <circle cx="104" cy="134" r="5" fill="#86efac" stroke="#14532d" stroke-width="1.1"/>
+                                    <circle cx="115" cy="136" r="4.8" fill="#4ade80" stroke="#14532d" stroke-width="1.1"/>
+                                    <circle cx="94" cy="146" r="5.5" fill="#86efac" stroke="#14532d" stroke-width="1.1"/>
+                                    <circle cx="107" cy="148" r="5.2" fill="#4ade80" stroke="#14532d" stroke-width="1.1"/>
+                                    <circle cx="85" cy="160" r="5.5" fill="#86efac" stroke="#14532d" stroke-width="1.1"/>
+                                    <circle cx="99" cy="162" r="5.5" fill="#4ade80" stroke="#14532d" stroke-width="1.1"/>
+                                    <circle cx="78" cy="174" r="5" fill="#4ade80" stroke="#14532d" stroke-width="1.1"/>
+                                    <circle cx="91" cy="175" r="5.2" fill="#22c55e" stroke="#14532d" stroke-width="1.1"/>
+                                    <circle cx="103" cy="174" r="4.6" fill="#15803d" stroke="#14532d" stroke-width="1.1"/>
+                                    <!-- مخالب الرجل الأمامية القريبة -->
+                                    <path d="M70,185 L65,196 L75,189 Z" fill="#fde047" stroke="#713f12" stroke-width="1.3"/>
+                                    <path d="M80,189 L77,200 L86,191 Z" fill="#fde047" stroke="#713f12" stroke-width="1.3"/>
+                                    <path d="M92,190 L91,201 L98,190 Z" fill="#fde047" stroke="#713f12" stroke-width="1.3"/>
+                                    <path d="M104,187 L106,197 L110,186 Z" fill="#fde047" stroke="#713f12" stroke-width="1.3"/>
+
+                                    <!-- الرقبة الممدودة المخططة والرأس الأخضر -->
+                                    <path d="M148,108 C158,92 162,72 168,54 C174,34 196,24 218,28 C236,32 246,46 244,64 C242,78 228,84 212,86 C198,88 188,104 176,118 C164,122 152,116 148,108 Z" fill="url(#turtleNeckGrad15)" stroke="#14532d" stroke-width="2.4" stroke-linejoin="round"/>
+
+                                    <!-- ثنيات الجلد الدائرية على الرقبة -->
+                                    <path d="M156,96 Q174,104 190,96" fill="none" stroke="#854d0e" stroke-width="1.8" stroke-linecap="round"/>
+                                    <path d="M160,86 Q178,94 196,86" fill="none" stroke="#854d0e" stroke-width="1.8" stroke-linecap="round"/>
+                                    <path d="M164,76 Q182,84 202,78" fill="none" stroke="#854d0e" stroke-width="1.8" stroke-linecap="round"/>
+                                    <path d="M168,68 Q186,76 208,72" fill="none" stroke="#854d0e" stroke-width="1.6" stroke-linecap="round"/>
+
+                                    <!-- الجزء العلوي الأخضر من الرأس مع النقوش -->
+                                    <path d="M168,56 C172,34 194,24 218,28 C236,32 246,46 244,62 C232,64 218,62 206,64 C192,66 180,64 168,56 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+                                    <!-- حراشف الرأس الخلفية -->
+                                    <circle cx="182" cy="46" r="4" fill="#86efac" stroke="#14532d" stroke-width="1"/>
+                                    <circle cx="176" cy="54" r="3.8" fill="#4ade80" stroke="#14532d" stroke-width="1"/>
+                                    <circle cx="188" cy="54" r="4" fill="#86efac" stroke="#14532d" stroke-width="1"/>
+                                    <circle cx="196" cy="36" r="4.2" fill="#4ade80" stroke="#14532d" stroke-width="1"/>
+                                    <circle cx="212" cy="33" r="4.5" fill="#86efac" stroke="#14532d" stroke-width="1"/>
+                                    <circle cx="226" cy="35" r="4" fill="#4ade80" stroke="#14532d" stroke-width="1"/>
+
+                                    <!-- الإضاءة الصفراء الخضراء على مقدمة الأنف -->
+                                    <path d="M226,40 C236,42 242,50 240,60 C232,60 226,56 226,40 Z" fill="#bef264" opacity="0.85"/>
+
+                                    <!-- خط الفم المبتسم والذقن الأصفر -->
+                                    <path d="M196,68 Q220,74 242,64" fill="none" stroke="#713f12" stroke-width="2.2" stroke-linecap="round"/>
+                                    <path d="M202,74 Q220,79 238,70" fill="none" stroke="#a16207" stroke-width="1.6" stroke-linecap="round"/>
+
+                                    <!-- فتحتا الأنف الصغيرتان -->
+                                    <circle cx="235" cy="43" r="1.5" fill="#14532d"/>
+                                    <circle cx="240" cy="44" r="1.3" fill="#14532d"/>
+
+                                    <!-- العين البنية الكبيرة اللامعة -->
+                                    <ellipse cx="208" cy="48" rx="9" ry="8.5" fill="#fef3c7" stroke="#14532d" stroke-width="2"/>
+                                    <circle cx="209" cy="48" r="6.8" fill="#78350f"/>
+                                    <circle cx="210" cy="48" r="4.4" fill="#0f172a"/>
+                                    <circle cx="207" cy="45" r="2.3" fill="#ffffff"/>
+                                    <circle cx="212" cy="50.5" r="1.1" fill="#ffffff"/>
+                                </svg>
+                            </div>
+                            <span class="en-text text-center text-sm font-extrabold text-slate-700">turtle</span>
+                        </div>
+
+                        <!-- 2. Mouse (E) -->
+                        <div id="race-animal-mouse" onclick="handleAnimalMatchClick('mouse', 'E', this)" class="sentence-box clickable-phrase relative bg-white rounded-3xl border-3 border-sky-300 hover:border-amber-400 p-3 shadow-md hover:shadow-xl transition-all flex flex-col justify-between h-44 group">
+                            <button type="button" onclick="event.stopPropagation(); speakText('mouse', null, false, 'race-animal-mouse')" class="audio-btn absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-white/95 hover:bg-sky-50 text-sky-600 shadow border border-sky-200 flex items-center justify-center" title="استمع لكلمة mouse">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </button>
+                            <div id="slot-mouse" class="absolute bottom-2.5 left-2.5 z-10 w-10 h-10 rounded-xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center font-black text-xl text-slate-800 shadow-sm en-text">
+                                ?
+                            </div>
+                            <div class="w-full h-32 flex items-center justify-center overflow-hidden">
+                                <!-- SVG: Mouse (فأر رمادي لطيف بأذنين ورديتين وذيل وردي مطابق للصورة 100% وبدون علامات مائية) -->
+                                <svg viewBox="0 0 280 215" preserveAspectRatio="xMidYMid meet" class="w-full h-full animate-float-delayed group-hover:scale-105 transition-transform">
+                                    <!-- الذيل الوردي الطويل المنحني في اليسار -->
+                                    <path d="M40,94 C10,104 -4,132 18,154 C42,176 112,174 118,210 C116,166 56,164 32,146 C14,132 22,114 42,108 Z" fill="#f49797"/>
+
+                                    <!-- الأذن البعيدة الوردية (اليمنى في الأعلى) -->
+                                    <path d="M212,24 C210,4 226,-4 238,8 C248,18 246,34 236,42 Z" fill="#f7a8a8"/>
+                                    <path d="M218,24 C216,10 226,4 234,12 C240,18 240,30 232,36 Z" fill="#f38b8b" opacity="0.65"/>
+
+                                    <!-- الرجل الأمامية البعيدة -->
+                                    <path d="M188,112 L212,126 L230,126 C234,126 235,129 231,130 L226,130 L232,133 C234,134 232,136 228,135 L222,133 L226,136 C228,138 225,139 222,137 L206,134 L182,122 Z" fill="#6b7280"/>
+                                    <path d="M230,128 L235,129 M231,133 L235,135 M225,136 L228,139" stroke="#1f2937" stroke-width="1.3" stroke-linecap="round"/>
+
+                                    <!-- الجسم الرمادي الرئيسي والرأس المدبب المتجه لليمين -->
+                                    <path d="M36,96 C36,52 74,30 120,30 C142,30 158,36 172,42 C188,26 212,22 232,36 C252,50 274,76 278,94 C280,104 268,112 252,112 C242,112 232,108 222,104 C212,110 202,114 192,118 L204,138 L222,140 C226,140 227,143 223,144 L218,144 L224,148 C226,149 224,151 220,150 L214,148 L218,151 C219,153 216,154 213,152 L196,148 L174,134 C158,136 140,136 122,134 L108,134 C114,138 116,144 114,150 C96,152 64,150 44,146 C38,144 38,138 46,134 L54,130 C42,122 36,110 36,96 Z" fill="#80858c"/>
+
+                                    <!-- التظليل الرمادي الداكن أسفل البطن وخط الفخذ والكتف -->
+                                    <path d="M54,130 C78,136 116,138 152,134 C142,138 128,140 112,140 L54,136 Z" fill="#5e636a"/>
+                                    <path d="M64,66 C94,60 114,76 114,114 C114,124 112,132 108,138" fill="none" stroke="#5e636a" stroke-width="3.6" stroke-linecap="round"/>
+                                    <path d="M132,96 C138,108 142,120 140,132" fill="none" stroke="#5e636a" stroke-width="2.8" stroke-linecap="round"/>
+                                    <path d="M182,118 C198,114 212,108 224,102" fill="none" stroke="#5e636a" stroke-width="2.6" stroke-linecap="round"/>
+
+                                    <!-- خطوط الأصابع في القدم الخلفية -->
+                                    <path d="M98,142 Q106,142 112,144 M96,146 Q105,146 112,148" fill="none" stroke="#4b5563" stroke-width="1.5" stroke-linecap="round"/>
+                                    <!-- مخالب الرجل الأمامية القريبة -->
+                                    <path d="M222,142 L227,143 M223,147 L227,149 M217,151 L220,154" stroke="#1f2937" stroke-width="1.4" stroke-linecap="round"/>
+
+                                    <!-- الأذن القريبة الوردية الكبيرة (اليسرى) -->
+                                    <path d="M200,56 C192,66 172,62 168,46 C164,30 176,12 190,14 C202,16 208,32 212,44 Z" fill="#f7a8a8"/>
+                                    <path d="M196,52 C190,58 178,54 176,43 C174,32 182,22 190,24 C198,26 202,36 204,44 Z" fill="#f28b8b" opacity="0.7"/>
+
+                                    <!-- خط ابتسامة الفم -->
+                                    <path d="M238,100 Q248,110 258,110" fill="none" stroke="#4b5563" stroke-width="1.8" stroke-linecap="round"/>
+
+                                    <!-- الأنف الوردي في مقدمة الخطم وفتحة الأنف -->
+                                    <path d="M268,96 C268,89 273,85 277,88 C280,91 280,99 276,104 C272,107 268,103 268,96 Z" fill="#f47272"/>
+                                    <ellipse cx="270" cy="99" rx="2.4" ry="3.6" fill="#7f1d1d"/>
+
+                                    <!-- العين البنية الكبيرة اللامعة -->
+                                    <circle cx="234" cy="72" r="8.5" fill="#451a03"/>
+                                    <circle cx="234" cy="72" r="5" fill="#0f172a"/>
+                                    <circle cx="231.5" cy="69.5" r="2.2" fill="#ffffff"/>
+                                    <path d="M242,70 L245,74 L240,76 Z" fill="#5e636a"/>
+                                </svg>
+                            </div>
+                            <span class="en-text text-center text-sm font-extrabold text-slate-700">mouse</span>
+                        </div>
+                    </div>
+
+                    <!-- العمود الأوسط (الدب القطبي في الأعلى + التمساح في الأسفل) -->
+                    <div class="flex flex-col gap-4">
+                        <!-- 3. Polar Bear (A) -->
+                        <div id="race-animal-polarbear" onclick="handleAnimalMatchClick('polarbear', 'A', this)" class="sentence-box clickable-phrase relative bg-white rounded-3xl border-3 border-sky-300 hover:border-amber-400 p-3 shadow-md hover:shadow-xl transition-all flex flex-col justify-between h-44 group">
+                            <button type="button" onclick="event.stopPropagation(); speakText('polar bear', null, false, 'race-animal-polarbear')" class="audio-btn absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-white/95 hover:bg-sky-50 text-sky-600 shadow border border-sky-200 flex items-center justify-center" title="استمع لكلمة polar bear">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </button>
+                            <div id="slot-polarbear" class="absolute bottom-2.5 left-2.5 z-10 w-10 h-10 rounded-xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center font-black text-xl text-slate-800 shadow-sm en-text">
+                                ?
+                            </div>
+                            <div class="w-full h-32 flex items-center justify-center overflow-hidden">
+                                <!-- SVG: Polar Bear (دب قطبي أبيض لطيف مطابق للصورة 100%) -->
+                                <svg viewBox="0 0 260 235" preserveAspectRatio="xMidYMid meet" class="w-full h-full animate-float-delayed group-hover:scale-105 transition-transform">
+                                    <!-- الأرجل الخلفية والأمامية والجسم الأبيض الكامل -->
+                                    <path d="M84,18 C118,6 146,16 154,28 C178,16 226,20 242,56 C256,88 252,136 244,168 C242,178 242,192 238,204 C236,214 222,222 204,222 C194,222 192,214 200,208 C206,204 208,194 204,178 L188,162 C188,176 184,188 178,196 C172,204 156,206 146,202 L144,216 C142,226 124,232 104,230 C92,228 90,220 98,214 C102,210 104,202 102,190 L98,208 C94,218 76,224 58,222 C48,220 46,212 54,206 C60,202 62,192 58,168 C54,144 44,122 36,96 C26,86 24,62 34,42 Z" fill="#ffffff" stroke="#7c8798" stroke-width="2.4" stroke-linejoin="round"/>
+
+                                    <!-- التظليل الرمادي الفاتح الناعم للجسم والأرجل -->
+                                    <path d="M164,26 C188,20 226,26 240,58 C252,88 248,136 240,168 C238,180 238,192 234,204 C232,212 220,218 206,218 C214,212 218,202 214,184 C210,168 202,154 192,146 C174,158 158,160 146,154 L144,212 C142,222 126,228 108,226 C122,220 128,210 128,192 L128,128 C144,116 154,96 154,72 C154,54 152,38 164,26 Z" fill="#e2e8f0" opacity="0.72"/>
+                                    <path d="M158,158 L186,162 C186,174 182,186 176,194 C170,200 158,202 148,198 L150,158 Z" fill="#cbd5e1" opacity="0.6"/>
+
+                                    <!-- خط ثنية الفخذ والبطن -->
+                                    <path d="M196,46 C224,56 238,94 232,134 C226,164 206,174 190,162" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M146,152 C164,158 182,154 196,142" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+
+                                    <!-- تفاصيل مخالب وأصابع الأقدام الأربعة -->
+                                    <path d="M56,218 Q62,214 66,220 M66,220 Q72,215 76,220" fill="none" stroke="#7c8798" stroke-width="1.8" stroke-linecap="round"/>
+                                    <path d="M102,226 Q108,221 112,228 M112,228 Q118,222 122,228" fill="none" stroke="#7c8798" stroke-width="1.8" stroke-linecap="round"/>
+                                    <path d="M154,200 Q160,196 164,201" fill="none" stroke="#7c8798" stroke-width="1.8" stroke-linecap="round"/>
+                                    <path d="M202,218 Q208,214 212,220 M212,220 Q218,215 222,220" fill="none" stroke="#7c8798" stroke-width="1.8" stroke-linecap="round"/>
+
+                                    <!-- خط تحديد الصدر والرقبة والفرو -->
+                                    <path d="M98,118 C102,138 102,164 102,190" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M138,42 C152,58 158,82 152,108 C148,122 144,136 144,154" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+
+                                    <!-- الأذن اليسرى المستديرة -->
+                                    <circle cx="24" cy="24" r="15" fill="#ffffff" stroke="#7c8798" stroke-width="2.2"/>
+                                    <path d="M16,28 C14,18 22,12 31,16 C28,22 22,26 16,28 Z" fill="#cbd5e1"/>
+
+                                    <!-- الأذن اليمنى المستديرة -->
+                                    <circle cx="110" cy="24" r="15" fill="#ffffff" stroke="#7c8798" stroke-width="2.2"/>
+                                    <path d="M118,28 C120,18 112,12 103,16 C106,22 112,26 118,28 Z" fill="#cbd5e1"/>
+
+                                    <!-- الرأس والخدود ذات الفرو الناعم -->
+                                    <path d="M36,26 C52,12 82,12 98,26 C108,34 114,44 116,54 C124,56 128,64 122,72 C116,80 104,86 92,92 C80,98 54,98 42,92 C30,86 18,80 12,72 C6,64 10,56 18,54 C20,44 26,34 36,26 Z" fill="#ffffff" stroke="#7c8798" stroke-width="2.2" stroke-linejoin="round"/>
+                                    <!-- خصلات فرو خفيفة أعلى الرأس -->
+                                    <path d="M58,15 L61,10 L64,15 L67,10 L70,15 L73,11 L76,15" fill="none" stroke="#7c8798" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+                                    <!-- منطقة الخطم المستطيلة الفاتحة -->
+                                    <path d="M52,58 C54,48 80,48 82,58 L88,78 C90,88 78,94 67,94 C56,94 44,88 46,78 Z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <path d="M50,76 C56,70 78,70 84,76 C84,86 76,92 67,92 C58,92 50,86 50,76 Z" fill="#e2e8f0"/>
+
+                                    <!-- الأنف البني الداكن اللامع -->
+                                    <path d="M52,74 C52,69 82,69 82,74 C82,80 74,85 67,85 C60,85 52,80 52,74 Z" fill="#3e2723" stroke="#1e1b18" stroke-width="1.8"/>
+                                    <ellipse cx="67" cy="72.5" rx="10" ry="2" fill="#795548" opacity="0.75"/>
+
+                                    <!-- خط الفم اللطيف تحت الأنف -->
+                                    <line x1="67" y1="85" x2="67" y2="89" stroke="#7c8798" stroke-width="1.8" stroke-linecap="round"/>
+                                    <path d="M59,88 Q67,92 75,88" fill="none" stroke="#7c8798" stroke-width="1.8" stroke-linecap="round"/>
+
+                                    <!-- العين اليسرى الكبيرة اللامعة -->
+                                    <circle cx="44" cy="52" r="10.5" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+                                    <circle cx="45" cy="52.5" r="7.5" fill="#271c19"/>
+                                    <circle cx="42.5" cy="49.5" r="2.8" fill="#ffffff"/>
+                                    <circle cx="47.5" cy="54.5" r="1.2" fill="#ffffff"/>
+
+                                    <!-- العين اليمنى الكبيرة اللامعة -->
+                                    <circle cx="90" cy="52" r="10.5" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+                                    <circle cx="89" cy="52.5" r="7.5" fill="#271c19"/>
+                                    <circle cx="86.5" cy="49.5" r="2.8" fill="#ffffff"/>
+                                    <circle cx="91.5" cy="54.5" r="1.2" fill="#ffffff"/>
+                                </svg>
+                            </div>
+                            <span class="en-text text-center text-sm font-extrabold text-slate-700">polar bear</span>
+                        </div>
+
+                        <!-- 4. Crocodile (B) -->
+                        <div id="race-animal-crocodile" onclick="handleAnimalMatchClick('crocodile', 'B', this)" class="sentence-box clickable-phrase relative bg-white rounded-3xl border-3 border-sky-300 hover:border-amber-400 p-3 shadow-md hover:shadow-xl transition-all flex flex-col justify-between h-44 group">
+                            <button type="button" onclick="event.stopPropagation(); speakText('crocodile', null, false, 'race-animal-crocodile')" class="audio-btn absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-white/95 hover:bg-sky-50 text-sky-600 shadow border border-sky-200 flex items-center justify-center" title="استمع لكلمة crocodile">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </button>
+                            <div id="slot-crocodile" class="absolute bottom-2.5 left-2.5 z-10 w-10 h-10 rounded-xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center font-black text-xl text-slate-800 shadow-sm en-text">
+                                ?
+                            </div>
+                            <div class="w-full h-32 flex items-center justify-center overflow-hidden">
+                                <!-- SVG: Crocodile (تمساح كرتوني أخضر مستلقٍ مطابق للصورة 100% وبدون علامات مائية) -->
+                                <svg viewBox="0 45 360 155" preserveAspectRatio="xMidYMid meet" class="w-full h-full animate-float group-hover:scale-105 transition-transform">
+                                    <defs>
+                                        <linearGradient id="lyingCrocGreen15" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#76b83e"/>
+                                            <stop offset="60%" stop-color="#5d9e2e"/>
+                                            <stop offset="100%" stop-color="#467d20"/>
+                                        </linearGradient>
+                                        <linearGradient id="lyingCrocBelly15" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#d8e98d"/>
+                                            <stop offset="100%" stop-color="#b4cc5e"/>
+                                        </linearGradient>
+                                    </defs>
+
+                                    <!-- أشواك الظهر والذيل العلوية الداكنة المنتظمة -->
+                                    <path d="M132,84 Q138,76 144,85 Z" fill="#466927" stroke="#1a2e05" stroke-width="1.5"/>
+                                    <path d="M150,82 Q158,72 166,81 Z" fill="#466927" stroke="#1a2e05" stroke-width="1.5"/>
+                                    <path d="M172,80 Q181,70 190,80 Z" fill="#466927" stroke="#1a2e05" stroke-width="1.5"/>
+                                    <path d="M196,80 Q206,70 215,80 Z" fill="#466927" stroke="#1a2e05" stroke-width="1.5"/>
+                                    <path d="M221,81 Q231,71 240,82 Z" fill="#466927" stroke="#1a2e05" stroke-width="1.5"/>
+                                    <path d="M246,84 Q256,74 264,86 Z" fill="#466927" stroke="#1a2e05" stroke-width="1.5"/>
+                                    <path d="M270,89 Q280,80 288,92 Z" fill="#466927" stroke="#1a2e05" stroke-width="1.5"/>
+                                    <path d="M294,96 Q304,88 310,100 Z" fill="#466927" stroke="#1a2e05" stroke-width="1.5"/>
+                                    <path d="M316,105 Q325,98 330,110 Z" fill="#466927" stroke="#1a2e05" stroke-width="1.5"/>
+                                    <path d="M335,116 Q344,111 347,122 Z" fill="#466927" stroke="#1a2e05" stroke-width="1.5"/>
+                                    <path d="M349,130 Q356,128 355,138 Z" fill="#466927" stroke="#1a2e05" stroke-width="1.5"/>
+                                    <path d="M348,144 Q353,149 344,154 Z" fill="#466927" stroke="#1a2e05" stroke-width="1.5"/>
+                                    <path d="M334,154 Q337,161 327,162 Z" fill="#466927" stroke="#1a2e05" stroke-width="1.5"/>
+                                    <path d="M316,162 Q318,169 308,169 Z" fill="#466927" stroke="#1a2e05" stroke-width="1.5"/>
+                                    <path d="M298,169 Q299,175 290,175 Z" fill="#466927" stroke="#1a2e05" stroke-width="1.5"/>
+
+                                    <!-- البطن السفلي الأصفر المخضر المخطط -->
+                                    <path d="M118,136 C144,148 214,154 282,148 C312,145 332,142 342,146 C334,156 308,168 272,178 L266,174 C298,164 324,154 334,148 C306,154 222,162 146,154 C128,152 118,146 114,140 Z" fill="url(#lyingCrocBelly15)" stroke="#1a2e05" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <!-- خطوط تقسيم البطن -->
+                                    <path d="M132,143 L130,151 M146,146 L144,154 M160,148 L158,156 M176,149 L174,157 M192,150 L190,158 M208,150 L206,158 M224,150 L222,158 M240,149 L238,157 M256,148 L254,156 M272,147 L270,155 M288,146 L286,154 M304,145 L302,152 M318,144 L316,150" stroke="#4d7c0f" stroke-width="1.4" stroke-linecap="round"/>
+
+                                    <!-- الجسم الرئيسي الأخضر المستلقي والذيل الملتف للأمام -->
+                                    <path d="M126,84 C156,78 212,76 264,88 C312,100 352,120 354,136 C356,150 326,164 274,180 C268,182 264,182 262,180 C268,174 294,162 318,150 C332,142 332,136 314,138 C272,144 198,148 134,140 Z" fill="url(#lyingCrocGreen15)" stroke="#1a2e05" stroke-width="2" stroke-linejoin="round"/>
+
+                                    <!-- الإضاءة الفاتحة أعلى الظهر -->
+                                    <path d="M142,86 C182,80 238,82 284,96 C238,86 182,84 142,86 Z" fill="#9be05a" opacity="0.6"/>
+
+                                    <!-- صف الحراشف الظهرية المثلثة الداكنة على الجانب -->
+                                    <polygon points="154,96 164,90 168,99" fill="#466927" stroke="#1a2e05" stroke-width="1.3" stroke-linejoin="round"/>
+                                    <polygon points="176,95 186,89 190,98" fill="#466927" stroke="#1a2e05" stroke-width="1.3" stroke-linejoin="round"/>
+                                    <polygon points="198,95 208,89 212,98" fill="#466927" stroke="#1a2e05" stroke-width="1.3" stroke-linejoin="round"/>
+                                    <polygon points="220,96 230,90 234,99" fill="#466927" stroke="#1a2e05" stroke-width="1.3" stroke-linejoin="round"/>
+                                    <polygon points="242,99 252,93 255,102" fill="#466927" stroke="#1a2e05" stroke-width="1.3" stroke-linejoin="round"/>
+                                    <polygon points="264,103 274,98 276,106" fill="#466927" stroke="#1a2e05" stroke-width="1.3" stroke-linejoin="round"/>
+                                    <polygon points="286,109 295,104 297,112" fill="#466927" stroke="#1a2e05" stroke-width="1.3" stroke-linejoin="round"/>
+                                    <polygon points="306,116 314,112 316,119" fill="#466927" stroke="#1a2e05" stroke-width="1.3" stroke-linejoin="round"/>
+
+                                    <!-- خطوط الشبكة الحرشفية الناعمة على جانب الجسم -->
+                                    <path d="M148,108 L292,120 M154,118 L286,128 M162,128 L278,136" stroke="#365314" stroke-width="1" opacity="0.45" stroke-linecap="round"/>
+                                    <path d="M168,102 L166,134 M186,102 L184,136 M204,102 L202,137 M222,103 L220,137 M240,105 L238,136 M258,108 L256,135 M276,112 L274,134" stroke="#365314" stroke-width="1" opacity="0.4" stroke-linecap="round"/>
+
+                                    <!-- الفك السفلي الطويل المبتسم باللون الأصفر المخضر -->
+                                    <path d="M16,118 C14,128 32,138 72,138 C114,138 134,126 138,104 C138,94 128,88 118,92 C108,96 104,112 86,116 C64,120 32,116 16,118 Z" fill="url(#lyingCrocBelly15)" stroke="#1a2e05" stroke-width="1.9" stroke-linejoin="round"/>
+                                    <!-- خط ثنية الفك السفلي -->
+                                    <path d="M26,130 Q74,136 116,122" fill="none" stroke="#4d7c0f" stroke-width="1.4" stroke-linecap="round"/>
+
+                                    <!-- الأسنان البيضاء المثلثة البارزة على طول الفم المبتسم -->
+                                    <polygon points="10,114 12,122 16,116" fill="#ffffff" stroke="#1a2e05" stroke-width="1.2"/>
+                                    <polygon points="22,118 24,126 28,119" fill="#ffffff" stroke="#1a2e05" stroke-width="1.2"/>
+                                    <polygon points="34,121 37,114 40,122" fill="#ffffff" stroke="#1a2e05" stroke-width="1.2"/>
+                                    <polygon points="44,121 46,128 50,122" fill="#ffffff" stroke="#1a2e05" stroke-width="1.2"/>
+                                    <polygon points="56,122 59,115 62,122" fill="#ffffff" stroke="#1a2e05" stroke-width="1.2"/>
+                                    <polygon points="66,121 69,129 73,121" fill="#ffffff" stroke="#1a2e05" stroke-width="1.2"/>
+                                    <polygon points="78,120 81,113 84,119" fill="#ffffff" stroke="#1a2e05" stroke-width="1.2"/>
+                                    <polygon points="88,118 91,125 95,117" fill="#ffffff" stroke="#1a2e05" stroke-width="1.2"/>
+                                    <polygon points="99,114 102,121 106,113" fill="#ffffff" stroke="#1a2e05" stroke-width="1.2"/>
+                                    <polygon points="110,109 113,116 116,108" fill="#ffffff" stroke="#1a2e05" stroke-width="1.2"/>
+
+                                    <!-- الخطم الطويل والرأس الأخضر -->
+                                    <path d="M8,108 C6,100 12,92 22,92 C26,88 34,88 38,94 C54,94 68,88 82,84 C84,72 94,68 102,74 C108,68 122,68 126,82 C136,86 142,96 140,112 C134,126 120,136 106,136 C114,124 114,110 106,104 C96,114 78,120 56,120 C34,120 14,116 8,108 Z" fill="url(#lyingCrocGreen15)" stroke="#1a2e05" stroke-width="2" stroke-linejoin="round"/>
+
+                                    <!-- تجاعيد الخطم العلوية وفتحتا الأنف -->
+                                    <path d="M16,96 Q20,92 24,96" fill="none" stroke="#1a2e05" stroke-width="1.4" stroke-linecap="round"/>
+                                    <circle cx="19" cy="98" r="1.8" fill="#1a2e05"/>
+                                    <path d="M28,94 Q32,90 36,94" fill="none" stroke="#1a2e05" stroke-width="1.4" stroke-linecap="round"/>
+                                    <circle cx="31" cy="96" r="2.2" fill="#1a2e05"/>
+                                    <path d="M46,96 Q54,93 60,97 M64,92 Q72,89 78,93" fill="none" stroke="#365314" stroke-width="1.4" stroke-linecap="round"/>
+
+                                    <!-- العين اللطيفة الكبيرة وتجعيدة الابتسامة -->
+                                    <ellipse cx="107" cy="87" rx="8.5" ry="11.5" fill="#ffffff" stroke="#1a2e05" stroke-width="1.8"/>
+                                    <ellipse cx="110" cy="88" rx="5.2" ry="7.2" fill="#0f172a"/>
+                                    <circle cx="108.5" cy="84.5" r="2.2" fill="#ffffff"/>
+                                    <path d="M99,101 Q108,97 118,101" fill="none" stroke="#1a2e05" stroke-width="1.8" stroke-linecap="round"/>
+                                    <path d="M114,100 Q122,98 125,105" fill="none" stroke="#1a2e05" stroke-width="1.6" stroke-linecap="round"/>
+
+                                    <!-- الرجل الأمامية القريبة بمخالبها البيضاء -->
+                                    <path d="M150,116 C144,124 142,134 144,142 C136,144 126,146 122,150 C120,153 124,155 129,154 C127,157 131,159 136,157 C136,160 141,161 146,158 C158,156 172,150 178,140 C182,130 176,118 164,116 Z" fill="url(#lyingCrocGreen15)" stroke="#1a2e05" stroke-width="1.9" stroke-linejoin="round"/>
+                                    <!-- مخالب الرجل الأمامية -->
+                                    <polygon points="122,150 116,154 124,153" fill="#ffffff" stroke="#1a2e05" stroke-width="1.2"/>
+                                    <polygon points="129,154 124,159 132,157" fill="#ffffff" stroke="#1a2e05" stroke-width="1.2"/>
+                                    <polygon points="136,157 133,162 140,159" fill="#ffffff" stroke="#1a2e05" stroke-width="1.2"/>
+                                    <polygon points="144,157 143,162 148,158" fill="#ffffff" stroke="#1a2e05" stroke-width="1.2"/>
+                                    <!-- حراشف الرجل الأمامية -->
+                                    <path d="M152,126 Q160,124 166,128 M148,134 Q158,132 164,136" fill="none" stroke="#365314" stroke-width="1.2" opacity="0.6"/>
+
+                                    <!-- الرجل الخلفية القريبة بمخالبها البيضاء -->
+                                    <path d="M242,114 C230,118 226,132 232,144 C224,146 216,148 214,152 C212,155 216,157 221,155 C220,158 224,160 229,158 C230,161 235,161 239,158 C248,158 258,154 260,144 C262,132 256,116 242,114 Z" fill="url(#lyingCrocGreen15)" stroke="#1a2e05" stroke-width="1.9" stroke-linejoin="round"/>
+                                    <!-- مخالب الرجل الخلفية -->
+                                    <polygon points="214,152 208,156 216,155" fill="#ffffff" stroke="#1a2e05" stroke-width="1.2"/>
+                                    <polygon points="221,155 216,160 224,158" fill="#ffffff" stroke="#1a2e05" stroke-width="1.2"/>
+                                    <polygon points="229,158 226,163 233,160" fill="#ffffff" stroke="#1a2e05" stroke-width="1.2"/>
+                                    <polygon points="237,158 236,163 241,159" fill="#ffffff" stroke="#1a2e05" stroke-width="1.2"/>
+                                    <!-- حراشف الرجل الخلفية -->
+                                    <path d="M238,124 Q246,122 252,126 M236,132 Q245,130 251,134" fill="none" stroke="#365314" stroke-width="1.2" opacity="0.6"/>
+                                </svg>
+                            </div>
+                            <span class="en-text text-center text-sm font-extrabold text-slate-700">crocodile</span>
+                        </div>
+                    </div>
+
+                    <!-- العمود الأيمن (الحصان الكبير الممتد على ارتفاع البطاقتين كما في الكتاب) -->
+                    <div id="race-animal-horse" onclick="handleAnimalMatchClick('horse', 'C', this)" class="sentence-box clickable-phrase relative bg-white rounded-3xl border-3 border-sky-300 hover:border-amber-400 p-4 shadow-md hover:shadow-xl transition-all flex flex-col justify-between min-h-[22rem] group">
+                        <button type="button" onclick="event.stopPropagation(); speakText('horse', null, false, 'race-animal-horse')" class="audio-btn absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/95 hover:bg-sky-50 text-sky-600 shadow border border-sky-200 flex items-center justify-center" title="استمع لكلمة horse">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                        <div id="slot-horse" class="absolute bottom-3 left-3 z-10 w-11 h-11 rounded-xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center font-black text-2xl text-slate-800 shadow-sm en-text">
+                            ?
+                        </div>
+                        <div class="w-full flex-1 flex items-center justify-center overflow-hidden">
+                            <!-- SVG: Horse (حصان كستنائي رشيق كامل مطابق للصورة 100% مع إظهار كافة أرجله كاملة ومتصلة) -->
+                            <svg viewBox="0 0 320 330" preserveAspectRatio="xMidYMid meet" class="w-full h-72 animate-float group-hover:scale-105 transition-transform">
+                                <defs>
+                                    <linearGradient id="chestnutHorseBody15" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#c45c1c"/>
+                                        <stop offset="55%" stop-color="#a84912"/>
+                                        <stop offset="100%" stop-color="#873609"/>
+                                    </linearGradient>
+                                    <linearGradient id="chestnutHorseDark15" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#873609"/>
+                                        <stop offset="100%" stop-color="#5e2304"/>
+                                    </linearGradient>
+                                    <linearGradient id="chestnutHorseHair15" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#3b2f1e"/>
+                                        <stop offset="55%" stop-color="#292014"/>
+                                        <stop offset="100%" stop-color="#1a140c"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- الذيل الطويل الكثيف المموج في اليسار -->
+                                <path d="M76,96 C46,94 34,124 32,162 C30,192 18,214 8,232 C16,232 24,228 30,222 C24,238 22,252 28,266 C32,254 38,244 44,236 C38,256 36,274 42,286 C46,270 54,256 62,244 C64,254 68,262 76,268 C72,254 72,240 76,226 C80,232 84,236 90,238 C84,226 80,212 78,196 C78,162 84,124 76,96 Z" fill="url(#chestnutHorseHair15)" stroke="#1c0d04" stroke-width="2.2" stroke-linejoin="round"/>
+                                <!-- خصلات التموج داخل الذيل -->
+                                <path d="M68,100 C46,110 42,148 40,194 M72,108 C54,126 52,168 48,224 M74,120 C62,146 62,186 66,232" fill="none" stroke="#4d3e28" stroke-width="1.8" stroke-linecap="round"/>
+
+                                <!-- الرجل الخلفية البعيدة (اليسرى) -->
+                                <path d="M58,184 L54,232 C54,244 58,256 60,268 L60,302 L78,302 L76,266 C74,252 72,238 74,222 L88,188 Z" fill="url(#chestnutHorseDark15)" stroke="#1c0d04" stroke-width="2.2" stroke-linejoin="round"/>
+                                <!-- حافر الرجل الخلفية البعيدة -->
+                                <path d="M60,302 L78,302 L82,312 C78,318 64,318 60,312 Z" fill="#3f3f46" stroke="#1c0d04" stroke-width="2.2" stroke-linejoin="round"/>
+                                <path d="M62,306 Q71,304 80,306" fill="none" stroke="#71717a" stroke-width="1.6" stroke-linecap="round"/>
+
+                                <!-- الرجل الخلفية القريبة (اليمنى) -->
+                                <path d="M84,174 C78,194 76,214 82,230 C92,252 104,274 114,296 L130,294 C122,270 112,248 104,226 C108,210 118,194 128,182 Z" fill="url(#chestnutHorseBody15)" stroke="#1c0d04" stroke-width="2.2" stroke-linejoin="round"/>
+                                <!-- حافر الرجل الخلفية القريبة -->
+                                <path d="M114,296 L130,294 L136,306 C134,312 120,312 114,304 Z" fill="#3f3f46" stroke="#1c0d04" stroke-width="2.2" stroke-linejoin="round"/>
+                                <path d="M116,300 Q125,298 134,301" fill="none" stroke="#71717a" stroke-width="1.6" stroke-linecap="round"/>
+
+                                <!-- العُرف الكثيف المموج على الرقبة -->
+                                <path d="M262,18 C240,22 216,30 202,42 L214,42 C200,52 192,62 188,72 L202,68 C190,78 184,90 182,102 L196,96 C188,106 186,116 190,124 C196,112 206,102 218,96 L216,86 C224,78 232,70 242,64 L244,44 C252,36 258,28 262,18 Z" fill="url(#chestnutHorseHair15)" stroke="#1c0d04" stroke-width="2.2" stroke-linejoin="round"/>
+                                <path d="M250,24 C232,30 218,38 208,48 M242,36 C224,44 210,54 200,66 M232,50 C216,60 204,72 196,86" fill="none" stroke="#4d3e28" stroke-width="1.8" stroke-linecap="round"/>
+
+                                <!-- الأذن البعيدة (اليسرى) -->
+                                <path d="M264,22 L268,6 L276,20 Z" fill="#a84912" stroke="#1c0d04" stroke-width="2.2" stroke-linejoin="round"/>
+
+                                <!-- الجسم الرئيسي للحصان والرقبة والرأس والرجل الأمامية المستقيمة -->
+                                <path d="M62,126 C64,96 92,80 124,82 C152,84 176,94 196,92 C212,68 232,36 258,20 C266,14 280,14 290,22 C300,32 304,54 306,74 C312,86 318,96 314,106 C310,114 298,118 290,114 C284,110 282,100 276,90 C268,78 260,72 254,68 C264,88 274,112 280,136 C284,152 282,166 276,176 C268,188 256,196 244,200 C244,226 246,254 248,282 C252,290 258,298 262,304 L244,308 C238,300 232,292 230,282 C230,256 230,228 228,200 C222,194 218,186 216,178 C184,186 144,186 112,176 C94,182 76,184 62,174 C56,162 60,144 62,126 Z" fill="url(#chestnutHorseBody15)" stroke="#1c0d04" stroke-width="2.4" stroke-linejoin="round"/>
+
+                                <!-- الإضاءة الدافئة أعلى الظهر والرقبة -->
+                                <path d="M74,106 C88,88 122,84 156,90 C124,90 92,94 74,106 Z" fill="#e07a38" opacity="0.65"/>
+
+                                <!-- التظليل السفلي للبطن وعضلات الصدر والكتف -->
+                                <path d="M112,174 C144,184 184,184 216,176 C184,178 146,178 112,174 Z" fill="#6b2806" opacity="0.75"/>
+                                <path d="M228,128 C236,144 238,162 232,178" fill="none" stroke="#6b2806" stroke-width="2.2" stroke-linecap="round"/>
+                                <path d="M254,132 C264,148 266,166 256,182" fill="none" stroke="#6b2806" stroke-width="2.2" stroke-linecap="round"/>
+                                <path d="M252,66 C248,80 252,92 264,96" fill="none" stroke="#6b2806" stroke-width="2.2" stroke-linecap="round"/>
+
+                                <!-- حافر الرجل الأمامية المستقيمة (اليسرى) -->
+                                <path d="M244,308 L262,304 L268,314 C264,322 248,322 244,314 Z" fill="#3f3f46" stroke="#1c0d04" stroke-width="2.2" stroke-linejoin="round"/>
+                                <path d="M246,311 Q255,309 264,311" fill="none" stroke="#71717a" stroke-width="1.6" stroke-linecap="round"/>
+
+                                <!-- الرجل الأمامية المرفوعة (اليمنى) كاملة ومتصلة بالكامل من الكتف حتى الحافر -->
+                                <path d="M276,174 C286,192 296,210 300,224 C302,232 298,238 290,244 L268,262 C262,266 256,264 252,258 L254,250 L264,248 L278,228 C272,216 264,204 256,194 Z" fill="url(#chestnutHorseBody15)" stroke="#1c0d04" stroke-width="2.4" stroke-linejoin="round"/>
+                                <!-- خط تحديد مفصل الركبة الأمامية المرفوعة -->
+                                <path d="M286,218 Q294,224 290,234" fill="none" stroke="#6b2806" stroke-width="2" stroke-linecap="round"/>
+                                <!-- حافر الرجل الأمامية المرفوعة -->
+                                <path d="M254,250 L252,258 L244,264 C242,272 248,278 254,274 L258,262 Z" fill="#3f3f46" stroke="#1c0d04" stroke-width="2.2" stroke-linejoin="round"/>
+
+                                <!-- تفاصيل الوجه وفتحة الأنف والفم -->
+                                <ellipse cx="298" cy="96" rx="4.5" ry="6" transform="rotate(-18 298 96)" fill="#5e2304" stroke="#1c0d04" stroke-width="1.6"/>
+                                <path d="M300,112 Q308,112 312,105" fill="none" stroke="#1c0d04" stroke-width="1.8" stroke-linecap="round"/>
+                                <path d="M284,66 Q290,78 292,88" fill="none" stroke="#6b2806" stroke-width="1.6" stroke-linecap="round"/>
+
+                                <!-- العين اللطيفة المعبرة والحاجب -->
+                                <path d="M266,46 Q274,42 282,46" fill="none" stroke="#1c0d04" stroke-width="2" stroke-linecap="round"/>
+                                <ellipse cx="274" cy="52" rx="6.5" ry="4.5" transform="rotate(-12 274 52)" fill="#ffffff" stroke="#1c0d04" stroke-width="1.8"/>
+                                <circle cx="275" cy="52" r="3.4" fill="#292014"/>
+                                <circle cx="273.8" cy="51" r="1.2" fill="#ffffff"/>
+
+                                <!-- خصلة الشعر الأمامية على الجبهة (Forelock) -->
+                                <path d="M288,20 C276,22 266,30 258,40 L268,38 C262,42 258,46 254,46 C262,50 272,48 282,42 C288,48 298,50 308,46 L300,44 C306,42 312,42 316,40 C306,38 298,30 288,20 Z" fill="url(#chestnutHorseHair15)" stroke="#1c0d04" stroke-width="2" stroke-linejoin="round"/>
+
+                                <!-- الأذن القريبة (اليمنى) -->
+                                <path d="M292,24 L298,6 L304,24 C302,30 295,30 292,24 Z" fill="#a84912" stroke="#1c0d04" stroke-width="2.2" stroke-linejoin="round"/>
+                                <path d="M295,22 L298,11 L301,22 Z" fill="#6b2806"/>
+                            </svg>
+                        </div>
+                        <span class="en-text text-center text-base font-extrabold text-slate-700">horse</span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- القسم الثاني (تمرين 4): Write a sentence about an animal. Exchange sentences and guess. -->
+        <!-- ========================================== -->
+        <section class="bg-white rounded-3xl shadow-lg border border-indigo-200 overflow-hidden">
+            <div dir="ltr" class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-white">
+                <div class="flex items-center gap-3 clickable-phrase" onclick="speakText('4. Write a sentence about an animal. Exchange sentences and guess.')">
+                    <span class="bg-white text-indigo-700 w-9 h-9 rounded-full flex items-center justify-center font-black text-lg shadow shrink-0">4</span>
+                    <div>
+                        <h3 class="en-text text-lg sm:text-xl font-extrabold">Write a sentence about an animal. Exchange sentences and guess.</h3>
+                        <p dir="rtl" class="text-xs text-indigo-100 font-semibold">اختر صفات الحيوان بنقرة واحدة لتكوين جملة اللغز وتخمين الحيوان مع زميلك!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-5 sm:p-6 bg-gradient-to-b from-indigo-50/40 to-white space-y-5">
+                <!-- الخطوة 1: اختر حيواناً سرياً للتخمين -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs sm:text-sm font-extrabold text-indigo-900 flex items-center gap-1.5">
+                            <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center font-black">1</span>
+                            <span>اختر الحيوان السري (ليخمّنه زميلك):</span>
+                        </span>
+                        <span id="secret-animal-badge" class="text-xs font-extrabold bg-amber-100 text-amber-800 px-3 py-1 rounded-full border border-amber-300">
+                            الحيوان المختار: <span class="en-text">Dolphin</span> 🐬
+                        </span>
+                    </div>
+                    <div dir="ltr" id="secret-animals-chips" class="flex flex-wrap items-center justify-center gap-2">
+                        <button type="button" onclick="selectSecretAnimal('Dolphin', 'الدلفين', '🐬', 'as fast as a rocket', 'as cute as a baby seal', this)" class="animal-chip-btn px-3.5 py-2 rounded-2xl border-2 border-indigo-600 bg-indigo-600 text-white font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer flex items-center gap-1.5">
+                            <span>🐬</span> <span class="en-text">Dolphin</span>
+                        </button>
+                        <button type="button" onclick="selectSecretAnimal('Shark', 'سمكة القرش', '🦈', 'as scary as a tiger', 'as fast as a dolphin', this)" class="animal-chip-btn px-3.5 py-2 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 text-slate-800 font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer flex items-center gap-1.5">
+                            <span>🦈</span> <span class="en-text">Shark</span>
+                        </button>
+                        <button type="button" onclick="selectSecretAnimal('Whale', 'الحوت', '🐋', 'as big as a bus', 'as strong as a lion', this)" class="animal-chip-btn px-3.5 py-2 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 text-slate-800 font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer flex items-center gap-1.5">
+                            <span>🐋</span> <span class="en-text">Whale</span>
+                        </button>
+                        <button type="button" onclick="selectSecretAnimal('Turtle', 'السلحفاة', '🐢', 'as quiet as a fish', 'as slow as a snail', this)" class="animal-chip-btn px-3.5 py-2 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 text-slate-800 font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer flex items-center gap-1.5">
+                            <span>🐢</span> <span class="en-text">Turtle</span>
+                        </button>
+                        <button type="button" onclick="selectSecretAnimal('Elephant', 'الفيل', '🐘', 'as big as a whale', 'as gray as a mouse', this)" class="animal-chip-btn px-3.5 py-2 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 text-slate-800 font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer flex items-center gap-1.5">
+                            <span>🐘</span> <span class="en-text">Elephant</span>
+                        </button>
+                        <button type="button" onclick="selectSecretAnimal('Polar Bear', 'الدب القطبي', '🐻‍❄️', 'as white as snow', 'as strong as a lion', this)" class="animal-chip-btn px-3.5 py-2 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 text-slate-800 font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer flex items-center gap-1.5">
+                            <span>🐻‍❄️</span> <span class="en-text">Polar Bear</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- الخطوة 2: بطاقات اختيار الصفات بوضوح تام دون تداخل -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- الصفة الأولى -->
+                    <div class="bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-4 space-y-2.5">
+                        <span class="text-xs sm:text-sm font-extrabold text-sky-900 flex items-center gap-1.5">
+                            <span class="w-6 h-6 rounded-full bg-sky-600 text-white text-xs flex items-center justify-center font-black">2</span>
+                            <span>اختر الوصف الأول:</span>
+                        </span>
+                        <div dir="ltr" id="adj1-chips" class="flex flex-wrap gap-2">
+                            <button type="button" onclick="setSimilePart(1, 'as fast as a rocket', 'سريع مثل الصاروخ', this)" class="adj1-chip px-3 py-1.5 rounded-xl border-2 border-sky-600 bg-sky-600 text-white font-bold text-xs sm:text-sm transition cursor-pointer en-text">as fast as a rocket</button>
+                            <button type="button" onclick="setSimilePart(1, 'as big as a whale', 'كبير مثل الحوت', this)" class="adj1-chip px-3 py-1.5 rounded-xl border-2 border-sky-200 bg-white hover:border-sky-400 text-slate-800 font-bold text-xs sm:text-sm transition cursor-pointer en-text">as big as a whale</button>
+                            <button type="button" onclick="setSimilePart(1, 'as scary as a tiger', 'مخيف مثل النمر', this)" class="adj1-chip px-3 py-1.5 rounded-xl border-2 border-sky-200 bg-white hover:border-sky-400 text-slate-800 font-bold text-xs sm:text-sm transition cursor-pointer en-text">as scary as a tiger</button>
+                            <button type="button" onclick="setSimilePart(1, 'as white as snow', 'أبيض مثل الثلج', this)" class="adj1-chip px-3 py-1.5 rounded-xl border-2 border-sky-200 bg-white hover:border-sky-400 text-slate-800 font-bold text-xs sm:text-sm transition cursor-pointer en-text">as white as snow</button>
+                            <button type="button" onclick="setSimilePart(1, 'as quiet as a fish', 'هادئ مثل السمكة', this)" class="adj1-chip px-3 py-1.5 rounded-xl border-2 border-sky-200 bg-white hover:border-sky-400 text-slate-800 font-bold text-xs sm:text-sm transition cursor-pointer en-text">as quiet as a fish</button>
+                        </div>
+                    </div>
+
+                    <!-- الصفة الثانية -->
+                    <div class="bg-purple-50/70 border-2 border-purple-200 rounded-2xl p-4 space-y-2.5">
+                        <span class="text-xs sm:text-sm font-extrabold text-purple-900 flex items-center gap-1.5">
+                            <span class="w-6 h-6 rounded-full bg-purple-600 text-white text-xs flex items-center justify-center font-black">3</span>
+                            <span>اختر الوصف الثاني:</span>
+                        </span>
+                        <div dir="ltr" id="adj2-chips" class="flex flex-wrap gap-2">
+                            <button type="button" onclick="setSimilePart(2, 'as cute as a baby seal', 'لطيف مثل صغير الفقمة', this)" class="adj2-chip px-3 py-1.5 rounded-xl border-2 border-purple-600 bg-purple-600 text-white font-bold text-xs sm:text-sm transition cursor-pointer en-text">as cute as a baby seal</button>
+                            <button type="button" onclick="setSimilePart(2, 'as strong as a lion', 'قوي مثل الأسد', this)" class="adj2-chip px-3 py-1.5 rounded-xl border-2 border-purple-200 bg-white hover:border-purple-400 text-slate-800 font-bold text-xs sm:text-sm transition cursor-pointer en-text">as strong as a lion</button>
+                            <button type="button" onclick="setSimilePart(2, 'as slow as a snail', 'بطيء مثل الحلزون', this)" class="adj2-chip px-3 py-1.5 rounded-xl border-2 border-purple-200 bg-white hover:border-purple-400 text-slate-800 font-bold text-xs sm:text-sm transition cursor-pointer en-text">as slow as a snail</button>
+                            <button type="button" onclick="setSimilePart(2, 'as gray as a mouse', 'رمادي مثل الفأر', this)" class="adj2-chip px-3 py-1.5 rounded-xl border-2 border-purple-200 bg-white hover:border-purple-400 text-slate-800 font-bold text-xs sm:text-sm transition cursor-pointer en-text">as gray as a mouse</button>
+                            <button type="button" onclick="setSimilePart(2, 'as fast as a dolphin', 'سريع مثل الدلفين', this)" class="adj2-chip px-3 py-1.5 rounded-xl border-2 border-purple-200 bg-white hover:border-purple-400 text-slate-800 font-bold text-xs sm:text-sm transition cursor-pointer en-text">as fast as a dolphin</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة عرض الجملة النهائية مع زر النطق وزر كشف الإجابة -->
+                <div dir="ltr" class="bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 border-2 border-indigo-300 rounded-3xl p-5 shadow-sm space-y-3 text-center">
+                    <span dir="rtl" class="inline-block text-xs font-extrabold bg-white text-indigo-800 px-3 py-1 rounded-full border border-indigo-200">
+                        جملة اللغز الجاهزة للقراءة والتخمين:
+                    </span>
+                    <p id="custom-sentence-output" class="en-text text-xl sm:text-2xl font-black text-slate-900 leading-relaxed">
+                        It is <span class="text-sky-600">as fast as a rocket</span> and <span class="text-purple-600">as cute as a baby seal</span>. What is it?
+                    </p>
+                    <p id="custom-sentence-ar" dir="rtl" class="text-xs sm:text-sm font-bold text-slate-600">
+                        إنه سريع مثل الصاروخ ولطيف مثل صغير الفقمة. ما هو؟
+                    </p>
+
+                    <div id="secret-answer-reveal" class="hidden pt-1">
+                        <span class="inline-flex items-center gap-2 bg-emerald-500 text-white font-extrabold px-5 py-1.5 rounded-full text-sm sm:text-base shadow">
+                            <span>🐬</span>
+                            <span class="en-text">It's a Dolphin!</span>
+                            <span dir="rtl" class="text-xs bg-white/20 px-2 py-0.5 rounded-full">الدلفين</span>
+                        </span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                        <button type="button" onclick="speakCustomSentence(false)" class="audio-btn bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-5 py-2.5 rounded-2xl shadow flex items-center gap-2 text-sm">
+                            <i class="fa-solid fa-volume-high"></i>
+                            <span>اسمع اللغز</span>
+                        </button>
+                        <button type="button" onclick="revealAndSpeakAnswer()" class="audio-btn bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-5 py-2.5 rounded-2xl shadow flex items-center gap-2 text-sm">
+                            <i class="fa-solid fa-eye"></i>
+                            <span>اكشف الإجابة وانطقها</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- القسم الثالث: I Can ... (أهداف التعلم الذاتي للوحدة) -->
+        <!-- ========================================== -->
+        <section class="bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 rounded-3xl shadow-lg border-2 border-emerald-400 p-5 sm:p-7 relative overflow-hidden">
+            <div class="space-y-4">
+                <div dir="ltr" class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center shadow-md text-xl shrink-0">
+                            <i class="fa-solid fa-sun"></i>
+                        </span>
+                        <h3 onclick="speakText('I Can ...')" class="clickable-phrase en-text text-2xl sm:text-3xl font-black text-blue-900">
+                            I Can ...
+                        </h3>
+                    </div>
+                    <button type="button" dir="rtl" onclick="playPage15Goals()" class="audio-btn bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow">
+                        <i class="fa-solid fa-volume-high"></i>
+                        <span>استمع للأهداف</span>
+                    </button>
+                </div>
+
+                <!-- GOAL 13 -->
+                <div id="goal-box-13" dir="ltr" data-speak="act out the Just Like Something chant with a partner." onclick="toggleGoalCheck(13)" class="sentence-box clickable-phrase bg-white/95 hover:bg-white border-2 border-emerald-200 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 shadow-sm">
+                    <div class="flex-1 flex items-center justify-center gap-3 text-center">
+                        <span class="w-3 h-3 rounded-full bg-blue-900 shrink-0"></span>
+                        <div class="text-center">
+                            <p class="sentence-text en-text text-xl sm:text-2xl font-extrabold text-slate-800 text-center">
+                                act out the <span class="italic text-sky-700 font-black">Just Like Something</span> chant with a partner.
+                            </p>
+                            <p dir="rtl" class="text-sm sm:text-base font-bold text-slate-600 mt-1 text-center">
+                                أستطيع تمثيل وإنشاد أنشودة (تماماً مثل شيء ما) مع زميلي.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="event.stopPropagation(); speakText('act out the Just Like Something chant with a partner.', null, false, 'goal-box-13')" class="audio-btn w-8 h-8 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                        <div id="goal-check-13" class="w-12 h-12 rounded-xl border-2 border-blue-900 bg-blue-50 flex flex-col items-center justify-center text-blue-900 transition">
+                            <i class="fa-solid fa-check text-lg text-emerald-600"></i>
+                            <span class="text-[9px] font-black en-text">GOAL 13</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GOAL 14 -->
+                <div id="goal-box-14" dir="ltr" data-speak="read and match sentences and animals by myself." onclick="toggleGoalCheck(14)" class="sentence-box clickable-phrase bg-white/95 hover:bg-white border-2 border-emerald-200 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 shadow-sm">
+                    <div class="flex-1 flex items-center justify-center gap-3 text-center">
+                        <span class="w-3 h-3 rounded-full bg-blue-900 shrink-0"></span>
+                        <div class="text-center">
+                            <p class="sentence-text en-text text-xl sm:text-2xl font-extrabold text-slate-800 text-center">
+                                read and match sentences and animals by myself.
+                            </p>
+                            <p dir="rtl" class="text-sm sm:text-base font-bold text-slate-600 mt-1 text-center">
+                                أستطيع قراءة الجمل وتوصيلها بالحيوانات المناسبة بنفسي.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="event.stopPropagation(); speakText('read and match sentences and animals by myself.', null, false, 'goal-box-14')" class="audio-btn w-8 h-8 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 flex items-center justify-center">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                        <div id="goal-check-14" class="w-12 h-12 rounded-xl border-2 border-blue-900 bg-blue-50 flex flex-col items-center justify-center text-blue-900 transition">
+                            <i class="fa-solid fa-check text-lg text-emerald-600"></i>
+                            <span class="text-[9px] font-black en-text">GOAL 14</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- شارة رقم الصفحة والوحدة: UNIT 2 • PAGE 15 -->
+        <!-- ========================================== -->
+        <div class="flex justify-center pt-2">
+            <div dir="ltr" onclick="speakText('Unit 2, Page 15. Challenge Time!')" title="اضغط للاستماع لرقم الصفحة" class="clickable-phrase bg-[#fffbeb] border border-amber-200/80 rounded-3xl p-3 sm:px-6 shadow-md inline-flex items-center gap-4">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-blue-600 via-sky-600 to-indigo-600 text-white font-extrabold text-xl sm:text-2xl flex items-center justify-center shadow-md shrink-0 en-text">
+                    15
+                </div>
+                <div class="text-left">
+                    <div class="en-text text-lg sm:text-xl font-extrabold text-teal-900 tracking-wide flex items-center gap-1.5">
+                        <span>UNIT 2</span>
+                        <span class="text-teal-700">•</span>
+                        <span>PAGE <span class="text-blue-600">15</span></span>
+                    </div>
+                    <p dir="rtl" class="text-xs sm:text-sm font-bold text-amber-800 mt-0.5 flex items-center gap-1.5">
+                        <i class="fa-solid fa-book-open text-blue-500"></i>
+                        <span>صفحة ١٥ • كتاب الطالب</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- تذييل تعليمي -->
+    <footer class="max-w-5xl mx-auto px-4 pt-8 pb-4 text-center">
+        <div class="bg-white/85 border border-slate-200/80 rounded-2xl py-3 px-6 inline-flex flex-wrap items-center justify-center gap-3 shadow-sm text-xs sm:text-sm text-slate-600">
+            <span class="en-text font-extrabold text-teal-700 tracking-wide">LANGUA LEARN</span>
+            <span class="text-slate-300">•</span>
+            <span class="font-bold text-slate-700">جميع الحقوق محفوظة للأستاذ: ماجد سعد السويهري</span>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- البرمجة التفاعلية ونظام الصوت التعليمي الهادئ -->
+    <!-- ========================================== -->
+    <script>
+        // --- بيانات سباق القراءة والتوصيل (تمرين 3) ---
+        const raceSentencesData = [
+            { letter: 'A', text: 'It is as white as snow and as strong as a lion.', animalId: 'polarbear', animalName: 'polar bear' },
+            { letter: 'B', text: 'It is as scary as a tiger and as quiet as a fish.', animalId: 'crocodile', animalName: 'crocodile' },
+            { letter: 'C', text: 'It\'s beautiful and as fast as the wind.', animalId: 'horse', animalName: 'horse' },
+            { letter: 'D', text: 'It is very quiet and as slow as a snail.', animalId: 'turtle', animalName: 'turtle' },
+            { letter: 'E', text: 'It is smaller than a cat and as gray as an elephant.', animalId: 'mouse', animalName: 'mouse' }
+        ];
+
+        let selectedSentenceLetter = null;
+        let matchedLetters = new Set();
+        let raceSeconds = 0;
+        let raceTimerInterval = null;
+
+        function startRaceTimerIfNeeded() {
+            if (raceTimerInterval || matchedLetters.size >= 5) return;
+            raceTimerInterval = setInterval(() => {
+                raceSeconds++;
+                const mins = String(Math.floor(raceSeconds / 60)).padStart(2, '0');
+                const secs = String(raceSeconds % 60).padStart(2, '0');
+                const timerEl = document.getElementById('race-timer');
+                if (timerEl) timerEl.textContent = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function stopRaceTimer() {
+            if (raceTimerInterval) {
+                clearInterval(raceTimerInterval);
+                raceTimerInterval = null;
+            }
+        }
+
+        function selectRaceSentence(letter) {
+            startRaceTimerIfNeeded();
+            const item = raceSentencesData.find(s => s.letter === letter);
+            if (!item) return;
+
+            document.querySelectorAll('.selected-sentence-card').forEach(el => {
+                el.classList.remove('selected-sentence-card');
+            });
+
+            if (matchedLetters.has(letter)) {
+                speakText(item.text, null, false, `race-sentence-${letter}`);
+                return;
+            }
+
+            selectedSentenceLetter = letter;
+            const cardEl = document.getElementById(`race-sentence-${letter}`);
+            if (cardEl) cardEl.classList.add('selected-sentence-card');
+
+            speakText(item.text, null, false, `race-sentence-${letter}`);
+            showToast(`تم اختيار الجملة (${letter})! اضغط الآن على صورة الحيوان المطابق.`);
+        }
+
+        function handleAnimalMatchClick(animalId, expectedLetter, cardEl) {
+            startRaceTimerIfNeeded();
+            const animalItem = raceSentencesData.find(s => s.animalId === animalId);
+            if (!animalItem) return;
+
+            if (matchedLetters.has(expectedLetter)) {
+                speakText(`${expectedLetter}. ${animalItem.animalName}`, null, false, `race-animal-${animalId}`);
+                return;
+            }
+
+            if (!selectedSentenceLetter) {
+                const nextUnmatched = raceSentencesData.find(s => !matchedLetters.has(s.letter));
+                if (nextUnmatched) {
+                    selectedSentenceLetter = nextUnmatched.letter;
+                    const sCard = document.getElementById(`race-sentence-${selectedSentenceLetter}`);
+                    if (sCard) sCard.classList.add('selected-sentence-card');
+                }
+            }
+
+            cardEl.classList.remove('shake');
+
+            if (selectedSentenceLetter === expectedLetter) {
+                matchedLetters.add(expectedLetter);
+
+                const slotEl = document.getElementById(`slot-${animalId}`);
+                if (slotEl) {
+                    slotEl.textContent = expectedLetter;
+                    slotEl.classList.remove('bg-amber-100', 'border-amber-300', 'text-slate-800');
+                    slotEl.classList.add('bg-emerald-500', 'border-emerald-600', 'text-white');
+                }
+
+                cardEl.classList.remove('border-sky-300');
+                cardEl.classList.add('border-emerald-500', 'bg-emerald-50/40');
+
+                const sCard = document.getElementById(`race-sentence-${expectedLetter}`);
+                if (sCard) {
+                    sCard.classList.remove('selected-sentence-card', 'border-slate-200');
+                    sCard.classList.add('border-emerald-400', 'bg-emerald-50/50');
+                }
+
+                const progEl = document.getElementById('match-progress');
+                if (progEl) progEl.textContent = `${matchedLetters.size} / 5`;
+
+                selectedSentenceLetter = null;
+
+                if (matchedLetters.size === 5) {
+                    stopRaceTimer();
+                    speakText(`Awesome! ${expectedLetter} is ${animalItem.animalName}! You finished the Reading Race!`, null, false, `race-animal-${animalId}`);
+                    showToast(`مبروك يا بطل! أنهيت سباق القراءة في ${document.getElementById('race-timer')?.textContent || '00:00'}!`);
+                } else {
+                    speakText(`Great job! ${expectedLetter} is ${animalItem.animalName}!`, null, false, `race-animal-${animalId}`);
+                    showToast(`رائع! الحرف (${expectedLetter}) يطابق ${animalItem.animalName}`);
+                }
+            } else {
+                cardEl.classList.add('shake');
+                speakText(`That is ${animalItem.animalName}. Try again for sentence ${selectedSentenceLetter}!`, null, false, `race-animal-${animalId}`);
+                showToast(`هذا (${animalItem.animalName}) — جرب حيواناً آخر للجملة (${selectedSentenceLetter})`);
+            }
+        }
+
+        function resetReadingRace() {
+            stopAudio();
+            stopRaceTimer();
+            raceSeconds = 0;
+            const timerEl = document.getElementById('race-timer');
+            if (timerEl) timerEl.textContent = '00:00';
+
+            matchedLetters.clear();
+            selectedSentenceLetter = null;
+
+            const progEl = document.getElementById('match-progress');
+            if (progEl) progEl.textContent = '0 / 5';
+
+            raceSentencesData.forEach(item => {
+                const slotEl = document.getElementById(`slot-${item.animalId}`);
+                if (slotEl) {
+                    slotEl.textContent = '?';
+                    slotEl.className = 'absolute bottom-2.5 left-2.5 z-10 w-10 h-10 rounded-xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center font-black text-xl text-slate-800 shadow-sm en-text';
+                }
+                const aCard = document.getElementById(`race-animal-${item.animalId}`);
+                if (aCard) {
+                    aCard.classList.remove('border-emerald-500', 'bg-emerald-50/40');
+                    aCard.classList.add('border-sky-300');
+                }
+                const sCard = document.getElementById(`race-sentence-${item.letter}`);
+                if (sCard) {
+                    sCard.classList.remove('selected-sentence-card', 'border-emerald-400', 'bg-emerald-50/50');
+                    sCard.classList.add('border-slate-200');
+                }
+            });
+
+            showToast('تمت إعادة سباق القراءة! اختر الجملة (A) للبدء.');
+        }
+
+        async function playAllReadingSentences() {
+            stopAudio();
+            isSequencePlaying = true;
+            const mySession = speechSessionCounter;
+
+            try {
+                for (let i = 0; i < raceSentencesData.length; i++) {
+                    if (!isSequencePlaying || mySession !== speechSessionCounter) break;
+                    const item = raceSentencesData[i];
+                    await speakText(`${item.letter}. ${item.text}`, null, true, `race-sentence-${item.letter}`);
+                    if (!isSequencePlaying || mySession !== speechSessionCounter) break;
+                    if (i < raceSentencesData.length - 1) {
+                        await new Promise(res => {
+                            const t = setTimeout(res, 450);
+                            activeTimeouts.push(t);
+                        });
+                    }
+                }
+            } finally {
+                if (mySession === speechSessionCounter) {
+                    isSequencePlaying = false;
+                    clearHighlights();
+                    hideLiveReadingToast();
+                    setSpeakingUI(false);
+                }
+            }
+        }
+
+        // --- تمرين 4: تكوين جملة وصفية مخصصة بالبطاقات التفاعلية ---
+        let selectedSecretAnimalEn = 'Dolphin';
+        let selectedSecretAnimalAr = 'الدلفين';
+        let selectedSecretAnimalEmoji = '🐬';
+        let selectedPart1En = 'as fast as a rocket';
+        let selectedPart1Ar = 'سريع مثل الصاروخ';
+        let selectedPart2En = 'as cute as a baby seal';
+        let selectedPart2Ar = 'لطيف مثل صغير الفقمة';
+
+        function selectSecretAnimal(enName, arName, emoji, defaultP1, defaultP2, btnEl) {
+            selectedSecretAnimalEn = enName;
+            selectedSecretAnimalAr = arName;
+            selectedSecretAnimalEmoji = emoji;
+
+            document.querySelectorAll('.animal-chip-btn').forEach(btn => {
+                btn.className = 'animal-chip-btn px-3.5 py-2 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 text-slate-800 font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer flex items-center gap-1.5';
+            });
+            if (btnEl) {
+                btnEl.className = 'animal-chip-btn px-3.5 py-2 rounded-2xl border-2 border-indigo-600 bg-indigo-600 text-white font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer flex items-center gap-1.5';
+            }
+
+            const badgeEl = document.getElementById('secret-animal-badge');
+            if (badgeEl) {
+                badgeEl.innerHTML = `الحيوان المختار: <span class="en-text">${enName}</span> ${emoji}`;
+            }
+
+            const p1Btn = Array.from(document.querySelectorAll('.adj1-chip')).find(b => b.textContent.trim() === defaultP1);
+            if (p1Btn) p1Btn.click();
+            const p2Btn = Array.from(document.querySelectorAll('.adj2-chip')).find(b => b.textContent.trim() === defaultP2);
+            if (p2Btn) p2Btn.click();
+
+            const revealBox = document.getElementById('secret-answer-reveal');
+            if (revealBox) revealBox.classList.add('hidden');
+        }
+
+        function setSimilePart(partNum, enText, arText, btnEl) {
+            if (partNum === 1) {
+                selectedPart1En = enText;
+                selectedPart1Ar = arText;
+                document.querySelectorAll('.adj1-chip').forEach(b => {
+                    b.className = 'adj1-chip px-3 py-1.5 rounded-xl border-2 border-sky-200 bg-white hover:border-sky-400 text-slate-800 font-bold text-xs sm:text-sm transition cursor-pointer en-text';
+                });
+                if (btnEl) {
+                    btnEl.className = 'adj1-chip px-3 py-1.5 rounded-xl border-2 border-sky-600 bg-sky-600 text-white font-bold text-xs sm:text-sm transition cursor-pointer en-text';
+                }
+            } else {
+                selectedPart2En = enText;
+                selectedPart2Ar = arText;
+                document.querySelectorAll('.adj2-chip').forEach(b => {
+                    b.className = 'adj2-chip px-3 py-1.5 rounded-xl border-2 border-purple-200 bg-white hover:border-purple-400 text-slate-800 font-bold text-xs sm:text-sm transition cursor-pointer en-text';
+                });
+                if (btnEl) {
+                    btnEl.className = 'adj2-chip px-3 py-1.5 rounded-xl border-2 border-purple-600 bg-purple-600 text-white font-bold text-xs sm:text-sm transition cursor-pointer en-text';
+                }
+            }
+            updateCustomSentencePreview();
+        }
+
+        function updateCustomSentencePreview() {
+            const outEl = document.getElementById('custom-sentence-output');
+            const arEl = document.getElementById('custom-sentence-ar');
+            if (outEl) {
+                outEl.innerHTML = `It is <span class="text-sky-600">${selectedPart1En}</span> and <span class="text-purple-600">${selectedPart2En}</span>. What is it?`;
+            }
+            if (arEl) {
+                arEl.textContent = `إنه ${selectedPart1Ar} و${selectedPart2Ar}. ما هو؟`;
+            }
+        }
+
+        function speakCustomSentence(includeAnswer = false) {
+            const article = /^[aeiou]/i.test(selectedSecretAnimalEn) ? 'an' : 'a';
+            const fullSentence = includeAnswer
+                ? `It is ${selectedPart1En} and ${selectedPart2En}. It is ${article} ${selectedSecretAnimalEn}!`
+                : `It is ${selectedPart1En} and ${selectedPart2En}. What is it?`;
+            speakText(fullSentence);
+        }
+
+        function revealAndSpeakAnswer() {
+            const revealBox = document.getElementById('secret-answer-reveal');
+            const article = /^[aeiou]/i.test(selectedSecretAnimalEn) ? 'an' : 'a';
+            if (revealBox) {
+                revealBox.innerHTML = `
+                    <span class="inline-flex items-center gap-2 bg-emerald-500 text-white font-extrabold px-5 py-1.5 rounded-full text-sm sm:text-base shadow">
+                        <span>${selectedSecretAnimalEmoji}</span>
+                        <span class="en-text">It's ${article} ${selectedSecretAnimalEn}!</span>
+                        <span dir="rtl" class="text-xs bg-white/20 px-2 py-0.5 rounded-full">${selectedSecretAnimalAr}</span>
+                    </span>
+                `;
+                revealBox.classList.remove('hidden');
+            }
+            speakCustomSentence(true);
+        }
+
+        // --- أهداف التعلم الذاتي (GOAL 13 & GOAL 14) ---
+        function toggleGoalCheck(goalNum) {
+            const box = document.getElementById(`goal-check-${goalNum}`);
+            if (!box) return;
+            const icon = box.querySelector('i');
+            if (icon) icon.classList.toggle('opacity-25');
+
+            if (goalNum === 13) {
+                speakText('I can act out the Just Like Something chant with a partner.', null, false, 'goal-box-13');
+            } else {
+                speakText('I can read and match sentences and animals by myself.', null, false, 'goal-box-14');
+            }
+        }
+
+        async function playPage15Goals() {
+            stopAudio();
+            isSequencePlaying = true;
+            const mySession = speechSessionCounter;
+
+            try {
+                await speakText('I Can ...', null, true);
+                if (!isSequencePlaying || mySession !== speechSessionCounter) return;
+                await speakText('act out the Just Like Something chant with a partner.', null, true, 'goal-box-13');
+                if (!isSequencePlaying || mySession !== speechSessionCounter) return;
+                await new Promise(res => {
+                    const t = setTimeout(res, 450);
+                    activeTimeouts.push(t);
+                });
+                if (!isSequencePlaying || mySession !== speechSessionCounter) return;
+                await speakText('read and match sentences and animals by myself.', null, true, 'goal-box-14');
+            } finally {
+                if (mySession === speechSessionCounter) {
+                    isSequencePlaying = false;
+                    clearHighlights();
+                    hideLiveReadingToast();
+                    setSpeakingUI(false);
+                }
+            }
+        }
+
+        // ==========================================
+        // نظام الصوت التعليمي الهادئ للمعلمة
+        // ==========================================
+        let preferMaleTeacher = false;
+        let isSlowTrainingMode = false;
+        let isSequencePlaying = false;
+        let activeTimeouts = [];
+        let speechSessionCounter = 0;
+
+        function getCurrentSpeechRate() {
+            return isSlowTrainingMode ? 0.65 : 0.76;
+        }
+
+        function showLiveReadingToast(txt) {
+            const toast = document.getElementById('liveReadingToast');
+            const wordEl = document.getElementById('toastWord');
+            const rateEl = document.getElementById('toastRateLabel');
+            if (rateEl) rateEl.innerText = `Calm Educational Voice (${getCurrentSpeechRate()}x):`;
+            if (wordEl) wordEl.innerText = txt;
+            if (toast) {
+                toast.classList.remove('opacity-0', 'translate-y-8');
+                toast.classList.add('opacity-100', 'translate-y-0');
+            }
+        }
+
+        function hideLiveReadingToast() {
+            const toast = document.getElementById('liveReadingToast');
+            if (toast) {
+                toast.classList.add('opacity-0', 'translate-y-8');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }
+        }
+
+        function toggleSpeechSpeed() {
+            isSlowTrainingMode = !isSlowTrainingMode;
+            const speedLabel = document.getElementById('speed-label');
+            if (speedLabel) {
+                speedLabel.textContent = isSlowTrainingMode ? "بطيء جداً (0.65x)" : "هادئ (0.76x)";
+            }
+            showToast(isSlowTrainingMode ? "تم تفعيل النطق البطيء جداً للتدريب!" : "تم تفعيل الصوت التعليمي الهادئ (0.76x)!");
+        }
+
+        function changeTeacherVoice(voiceMode) {
+            preferMaleTeacher = (voiceMode === 'calm-male');
+            stopAudio();
+            speakText("Hello! Let's start the Reading Race together.");
+            showToast(preferMaleTeacher ? "تم تفعيل صوت المعلم الهادئ" : "تم تفعيل صوت المعلمة الهادئة");
+        }
+
+        function findCalmEducationalVoice(voicesList, preferMale = false) {
+            if (!voicesList || voicesList.length === 0) return null;
+            const enVoices = voicesList.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+            const pool = enVoices.length > 0 ? enVoices : voicesList;
+
+            const femalePriority = [
+                'emma online (natural)',
+                'ava online (natural)',
+                'jenny online (natural)',
+                'aria online (natural)',
+                'michelle online (natural)',
+                'ana online (natural)',
+                'clara online (natural)',
+                'sonia online (natural)',
+                'google uk english female',
+                'google us english',
+                'samantha',
+                'karen',
+                'moira',
+                'tessa'
+            ];
+
+            const malePriority = [
+                'william multilingual',
+                'william online (natural)',
+                'andrew online (natural)',
+                'liam online (natural)',
+                'ryan online (natural)',
+                'daniel',
+                'david',
+                'mark'
+            ];
+
+            const listToCheck = preferMale ? [...malePriority, ...femalePriority] : [...femalePriority, ...malePriority];
+            for (const key of listToCheck) {
+                const match = pool.find(v => v.name.toLowerCase().includes(key));
+                if (match) return match;
+            }
+            return pool[0] || null;
+        }
+
+        function setSpeakingUI(isSpeaking) {
+            const pulse = document.getElementById('teacher-pulse');
+            const stopBtn = document.getElementById('stop-audio-btn');
+
+            if (isSpeaking) {
+                if (pulse) pulse.classList.remove('hidden');
+                if (stopBtn) stopBtn.classList.remove('hidden');
+            } else {
+                if (pulse) pulse.classList.add('hidden');
+                if (stopBtn) stopBtn.classList.add('hidden');
+            }
+        }
+
+        function clearHighlights() {
+            document.querySelectorAll('.active-reading-box').forEach(el => {
+                el.classList.remove('active-reading-box');
+            });
+            document.querySelectorAll('.active-reading-text').forEach(el => {
+                el.classList.remove('active-reading-text');
+            });
+        }
+
+        function highlightCardById(cardId) {
+            clearHighlights();
+            if (!cardId) return;
+            const el = document.getElementById(cardId);
+            if (!el) return;
+            el.classList.add('active-reading-box');
+            const innerText = el.querySelector('.sentence-text');
+            if (innerText) innerText.classList.add('active-reading-text');
+            el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function highlightSentence(text) {
+            clearHighlights();
+            if (!text) return;
+
+            const normalizedTarget = text.trim().replace(/\s+/g, ' ');
+            const speakElements = document.querySelectorAll('[data-speak]');
+
+            for (const el of speakElements) {
+                const attrText = (el.getAttribute('data-speak') || '').trim().replace(/\s+/g, ' ');
+                if (attrText === normalizedTarget) {
+                    if (el.classList.contains('sentence-box')) {
+                        el.classList.add('active-reading-box');
+                        const innerText = el.querySelector('.sentence-text');
+                        if (innerText) innerText.classList.add('active-reading-text');
+                    } else {
+                        el.classList.add('active-reading-text');
+                    }
+                    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    break;
+                }
+            }
+        }
+
+        function stopAudio() {
+            isSequencePlaying = false;
+            speechSessionCounter++;
+            activeTimeouts.forEach(t => {
+                clearTimeout(t);
+                clearInterval(t);
+            });
+            activeTimeouts = [];
+
+            if ('speechSynthesis' in window) {
+                try {
+                    window.speechSynthesis.cancel();
+                } catch (e) {}
+            }
+            clearHighlights();
+            hideLiveReadingToast();
+            setSpeakingUI(false);
+        }
+
+        function speakText(text, btnElement = null, keepSequenceState = false, highlightCardId = null) {
+            return new Promise((resolve) => {
+                try {
+                    if (!keepSequenceState) {
+                        stopAudio();
+                    }
+
+                    const mySession = speechSessionCounter;
+                    const rate = getCurrentSpeechRate();
+                    const pitch = preferMaleTeacher ? 0.94 : 1.04;
+
+                    if (highlightCardId) {
+                        highlightCardById(highlightCardId);
+                    } else {
+                        highlightSentence(text);
+                    }
+                    showLiveReadingToast(text);
+                    setSpeakingUI(true);
+
+                    let finished = false;
+                    let safetyTimer = null;
+                    const finishOnce = () => {
+                        if (finished) return;
+                        finished = true;
+                        if (safetyTimer) clearTimeout(safetyTimer);
+                        if (!keepSequenceState && mySession === speechSessionCounter) {
+                            clearHighlights();
+                            hideLiveReadingToast();
+                            setSpeakingUI(false);
+                        }
+                        resolve();
+                    };
+
+                    const words = text.trim().split(/\s+/).filter(Boolean).length;
+                    const safetyMs = Math.max(2200, Math.round((words / rate) * 750) + 1800);
+                    safetyTimer = setTimeout(finishOnce, safetyMs);
+                    activeTimeouts.push(safetyTimer);
+
+                    if (!('speechSynthesis' in window)) {
+                        return;
+                    }
+
+                    const startTimer = setTimeout(() => {
+                        if (mySession !== speechSessionCounter || finished) return;
+                        try {
+                            const voices = window.speechSynthesis.getVoices();
+                            const chosenVoice = findCalmEducationalVoice(voices, preferMaleTeacher);
+
+                            const utterance = new SpeechSynthesisUtterance(text);
+                            window.activeUtteranceRef = utterance;
+                            if (chosenVoice) {
+                                utterance.voice = chosenVoice;
+                                utterance.lang = chosenVoice.lang || 'en-US';
+                            } else {
+                                utterance.lang = 'en-US';
+                            }
+                            utterance.rate = rate;
+                            utterance.pitch = pitch;
+                            utterance.volume = 1.0;
+
+                            utterance.onend = finishOnce;
+                            utterance.onerror = (err) => {
+                                if (err && (err.error === 'canceled' || err.error === 'interrupted')) return;
+                                finishOnce();
+                            };
+
+                            window.speechSynthesis.speak(utterance);
+                        } catch (e) {
+                            finishOnce();
+                        }
+                    }, 50);
+                    activeTimeouts.push(startTimer);
+                } catch (err) {
+                    resolve();
+                }
+            });
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast-message');
+            const toastText = document.getElementById('toast-text');
+            if (!toast || !toastText) return;
+
+            toastText.textContent = message;
+            toast.classList.remove('hidden');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        window.onload = function () {
+            if ('speechSynthesis' in window) {
+                try {
+                    window.speechSynthesis.getVoices();
+                    window.speechSynthesis.onvoiceschanged = () => {
+                        window.speechSynthesis.getVoices();
+                    };
+                } catch (e) {}
+            }
+        };
+    </script>
+</body>
+</html>
